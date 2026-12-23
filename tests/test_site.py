@@ -84,6 +84,16 @@ class Regras(unittest.TestCase):
         for nome in ("curry-company", "midia-paga"):
             self.assertIn("dados de curso", ler(RAIZ / "projetos" / f"{nome}.html"), nome)
 
+    def test_fontes_locais(self):
+        css = ler(RAIZ / "css" / "site.css")
+        arquivos = re.findall(r'url\("\.\./fonts/([^"]+\.woff2)"\)', css)
+        self.assertEqual(len(arquivos), 2)
+        for nome in arquivos:
+            self.assertEqual((RAIZ / "fonts" / nome).read_bytes()[:4], b"wOF2", nome)
+        for licenca in ("OFL-Archivo.txt", "OFL-Newsreader.txt"):
+            self.assertIn("SIL OPEN FONT LICENSE", ler(RAIZ / "fonts" / licenca))
+        self.assertNotIn("fonts.googleapis", css)
+
 
 if __name__ == "__main__":
     unittest.main()

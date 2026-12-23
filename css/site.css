@@ -1,3 +1,5 @@
+@font-face{font-family:"Archivo";font-style:normal;font-weight:400 800;font-display:swap;src:url("../fonts/archivo-latin.woff2") format("woff2")}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:400 600;font-display:swap;src:url("../fonts/newsreader-italico-latin.woff2") format("woff2")}
 :root{--bg:#eef4ff; --bg2:rgba(255,255,255,.62); --ink:#061a38; --muted:#405671; --faint:#7186a3;
   --line:rgba(6,42,96,.14); --accent:#0a3fa8; --accent-2:#1f6dff; --accent-soft:rgba(10,63,168,.09);
   --dark:#03142f; --dark2:rgba(255,255,255,.08); --dark-ink:#f2f7ff; --dark-muted:#b7c9e6; --dark-line:rgba(190,216,255,.2);
