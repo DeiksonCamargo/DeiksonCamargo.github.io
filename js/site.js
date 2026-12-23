@@ -87,10 +87,17 @@
       titulo.textContent = tudo ? "Toda a formação" : "O que eu estudava nessa época";
       vazio.hidden = n > 0;
       alternar.textContent = tudo ? "Ver só o período selecionado" : "Ver toda a formação";
-      (estreito.matches ? atual.parentNode : jornada).appendChild(painel);
+      // só move quando muda de lugar, para não perder o foco do teclado
+      var destino = estreito.matches ? atual.parentNode : jornada;
+      if (painel.parentNode !== destino) destino.appendChild(painel);
     };
     empregos.forEach(function (e) {
-      e.addEventListener("click", function () { atual = e; tudo = false; mostrar(); });
+      e.addEventListener("click", function () {
+        // o painel muda de lugar e empurra a página: mantém o item tocado onde estava
+        var antes = e.getBoundingClientRect().top;
+        atual = e; tudo = false; mostrar();
+        scrollBy({ top: e.getBoundingClientRect().top - antes, behavior: "instant" });
+      });
     });
     alternar.addEventListener("click", function () { tudo = !tudo; mostrar(); });
     estreito.addEventListener("change", mostrar);
