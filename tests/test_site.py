@@ -61,6 +61,7 @@ class Regras(unittest.TestCase):
             self.assertEqual([t for extra, t in itens if not extra], primeiros)
         self.assertIn("Registro em carteira como mecânico", html)
         self.assertIn("DascIA", html)
+        self.assertIn("Mai/2025 até hoje", html)
 
     def test_projetos(self):
         links = {
