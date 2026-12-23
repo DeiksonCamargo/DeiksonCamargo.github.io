@@ -59,7 +59,7 @@
     linha.querySelector(".row-btn").setAttribute("aria-expanded", aberta);
   }
   linhas.forEach(function (linha, i) {
-    abrir(linha, i === 0);
+    abrir(linha, false);
     linha.querySelector(".row-btn").addEventListener("click", function () {
       var abrirEsta = !linha.classList.contains("open");
       linhas.forEach(function (l) { abrir(l, false); });

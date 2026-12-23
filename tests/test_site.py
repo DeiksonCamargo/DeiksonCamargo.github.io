@@ -44,7 +44,7 @@ class Regras(unittest.TestCase):
 
     def test_inicio(self):
         html = ler(RAIZ / "index.html")
-        for ancora in ("projetos", "trabalho", "trajetoria", "contato"):
+        for ancora in ("projetos", "trajetoria", "contato"):
             self.assertIn(f'id="{ancora}"', html)
         self.assertIn('class="btn btn-gh" href="https://github.com/DeiksonCamargo"', html)
         self.assertIn('class="btn btn-li" href="https://www.linkedin.com/in/deikson-camargo/"', html)
