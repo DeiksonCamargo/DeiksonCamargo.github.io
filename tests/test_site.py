@@ -4,7 +4,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 PAGINAS = [RAIZ / "index.html", *(RAIZ / "projetos" / f"{n}.html"
-           for n in ("medalhao", "curry-company", "midia-paga"))]
+           for n in ("medalhao", "planejado-x-realizado", "curry-company", "midia-paga"))]
 
 
 def ler(caminho):
@@ -36,7 +36,8 @@ class Regras(unittest.TestCase):
 
     def test_links_internos_resolvem(self):
         for p in PAGINAS:
-            for alvo in re.findall(r'(?:href|src)="(?!https?:|data:|#)([^"#]+)', ler(p)):
+            # caminho que começa com / é outro repositório, publicado no mesmo domínio
+            for alvo in re.findall(r'(?:href|src)="(?!https?:|data:|#|/)([^"#]+)', ler(p)):
                 self.assertTrue((p.parent / alvo).resolve().exists(), f"{p.name}: {alvo}")
 
     def test_inicio(self):
@@ -47,7 +48,8 @@ class Regras(unittest.TestCase):
         self.assertIn('class="btn btn-li" href="https://www.linkedin.com/in/deikson-camargo/"', html)
         self.assertLess(html.index('class="ferramentas"'), html.index('class="stats"'))
         self.assertEqual(re.findall(r'class="linha[^"]*" href="([^"]+)"', html),
-                         ["projetos/medalhao.html", "projetos/curry-company.html", "projetos/midia-paga.html"])
+                         ["projetos/medalhao.html", "projetos/planejado-x-realizado.html",
+                          "projetos/curry-company.html", "projetos/midia-paga.html"])
 
     def test_trajetoria(self):
         html = ler(RAIZ / "index.html")
@@ -68,6 +70,8 @@ class Regras(unittest.TestCase):
     def test_projetos(self):
         links = {
             "medalhao": ["https://github.com/DeiksonCamargo/pipeline-medalhao-dbt"],
+            "planejado-x-realizado": ["https://github.com/DeiksonCamargo/planejado-x-realizado",
+                                      "/planejado-x-realizado/"],
             "curry-company": ["https://github.com/DeiksonCamargo/curry_company",
                               "../paineis/curry/index.html"],
             "midia-paga": ["https://lookerstudio.google.com/s/lJK9ZKPk3Sw"],
@@ -90,6 +94,10 @@ class Regras(unittest.TestCase):
     def test_avisa_dados_de_curso(self):
         for nome in ("curry-company", "midia-paga"):
             self.assertIn("dados de curso", ler(RAIZ / "projetos" / f"{nome}.html"), nome)
+
+    def test_avisa_dados_ficticios(self):
+        self.assertIn("dados fictícios", ler(RAIZ / "projetos" / "planejado-x-realizado.html"))
+        self.assertIn("escritório contábil fictício", ler(RAIZ / "index.html"))
 
     def test_fontes_locais(self):
         css = ler(RAIZ / "css" / "site.css")

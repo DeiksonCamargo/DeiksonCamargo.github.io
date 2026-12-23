@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="papel">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planejado x realizado: a semana de um escritório | Deikson Camargo</title>
+<meta name="description" content="Do que foi combinado na segunda, quanto saiu até sexta? Um escritório contábil fictício, duas APIs simuladas e oito semanas.">
+<meta property="og:title" content="Planejado x realizado: a semana de um escritório | Deikson Camargo">
+<meta property="og:description" content="Do que foi combinado na segunda, quanto saiu até sexta? Um escritório contábil fictício, duas APIs simuladas e oito semanas.">
+<link rel="icon" type="image/png" href="../img/icone.png">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/tema.js"></script>
+</head>
+<body>
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="../index.html#topo"><i></i>Deikson Camargo</a>
+    <div class="nav-links">
+      <a href="../index.html#projetos">Projetos</a>
+      <a href="../index.html#trabalho">Trabalho</a>
+      <a href="../index.html#trajetoria">Trajetória</a>
+      <a href="../index.html#contato">Contato</a>
+      <button class="tema-btn" type="button">◐</button>
+      <a class="nav-cta" href="https://www.linkedin.com/in/deikson-camargo/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap pagina-wrap"><article class="pagina"><a class="voltar" href="../index.html#projetos">Voltar aos projetos</a><p class="cat">Engenharia de dados</p><h1>Planejado x realizado</h1><div class="pagina-grid com-diagrama"><div><dl class="pmr">
+          <div>
+            <dt>Propósito</dt>
+            <dd>Mostrar como dados de duas ferramentas viram uma decisão de segunda e uma resposta de sexta: <b>do que foi planejado, quanto saiu</b>, e quanto do trabalho entrou depois.</dd>
+          </div>
+          <div>
+            <dt>O que fiz</dt>
+            <dd>Uma <b>API simulada</b> no formato público do Acessórias e da Huggy, com carga incremental, paginação e limite de requisições. O dbt guarda cada mudança de estado e reconstrói o que estava aberto no corte da semana, mesmo com feriado.</dd>
+          </div>
+          <div>
+            <dt>Resultado</dt>
+            <dd><b>Painel navegável</b> com oito semanas, relatório de sexta e SLA em horário útil. Um cálculo independente confere cada item da gold.</dd>
+          </div>
+        </dl><p class="stack"><b>Ferramentas</b> &nbsp;Python, PostgreSQL, Docker, dbt, JavaScript</p><p class="aviso">Escritório e dados fictícios. Sem vínculo com o Acessórias ou a Huggy.</p><a class="btn btn-ghost" href="/planejado-x-realizado/">Abrir o painel</a> <a class="btn btn-gh" href="https://github.com/DeiksonCamargo/planejado-x-realizado" target="_blank" rel="noopener">Ver repositório no GitHub <span class="arr">↗</span></a></div><div class="pipe rv" style="--d:.12s">
+        <div class="pipe-title"><span>Arquitetura medalhão</span><code>dados sintéticos</code></div>
+        <div class="layer">
+          <svg class="moeda" viewBox="0 0 56 56" role="img" aria-label="Moeda de bronze"><defs><linearGradient id="g-bronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0b98a"/><stop offset=".5" stop-color="#b9743f"/><stop offset="1" stop-color="#6f3f1c"/></linearGradient></defs><circle cx="28" cy="28" r="27" fill="url(#g-bronze)"/><circle cx="28" cy="28" r="24.5" fill="none" stroke="#6f3f1c" stroke-width="3" stroke-dasharray="1.6 2.25"/><circle cx="28" cy="28" r="19" fill="url(#g-bronze)" stroke="#f0b98a" stroke-width="1.5"/><g fill="#1a140c" fill-opacity=".72"><circle cx="21" cy="21" r="3"/><rect x="31" y="19" width="6" height="6" transform="rotate(22 34 22)"/><circle cx="35" cy="34" r="2.4"/><rect x="19" y="31" width="5" height="5" transform="rotate(-18 21 33)"/><circle cx="28" cy="38" r="1.8"/></g></svg>
+          <div><h4>Bronze</h4><p>As respostas das duas APIs do jeito que vieram, em 71 cargas, com a hora de cada uma.</p></div>
+        </div>
+        <div class="layer">
+          <svg class="moeda" viewBox="0 0 56 56" role="img" aria-label="Moeda de prata"><defs><linearGradient id="g-prata" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c3c8d1"/><stop offset="1" stop-color="#7b828f"/></linearGradient></defs><circle cx="28" cy="28" r="27" fill="url(#g-prata)"/><circle cx="28" cy="28" r="24.5" fill="none" stroke="#7b828f" stroke-width="3" stroke-dasharray="1.6 2.25"/><circle cx="28" cy="28" r="19" fill="url(#g-prata)" stroke="#ffffff" stroke-width="1.5"/><g fill="#1a140c" fill-opacity=".72"><rect x="18" y="20" width="20" height="3.6" rx="1.8"/><rect x="18" y="26.2" width="20" height="3.6" rx="1.8"/><rect x="18" y="32.4" width="20" height="3.6" rx="1.8"/></g></svg>
+          <div><h4>Prata (silver)</h4><p>Uma linha por mudança de estado. Dá para saber como cada item estava em qualquer momento.</p></div>
+        </div>
+        <div class="layer">
+          <svg class="moeda" viewBox="0 0 56 56" role="img" aria-label="Moeda de ouro"><defs><linearGradient id="g-ouro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset=".5" stop-color="#e8b33c"/><stop offset="1" stop-color="#94690f"/></linearGradient></defs><circle cx="28" cy="28" r="27" fill="url(#g-ouro)"/><circle cx="28" cy="28" r="24.5" fill="none" stroke="#94690f" stroke-width="3" stroke-dasharray="1.6 2.25"/><circle cx="28" cy="28" r="19" fill="url(#g-ouro)" stroke="#fff0b0" stroke-width="1.5"/><g fill="#1a140c" fill-opacity=".72"><rect x="18" y="29" width="5" height="9" rx="1"/><rect x="25.5" y="24" width="5" height="14" rx="1"/><rect x="33" y="18" width="5" height="20" rx="1"/></g></svg>
+          <div><h4>Ouro (gold)</h4><p>O retrato da segunda comparado com o fechamento, por squad, e o tempo de resposta em horário útil.</p></div>
+        </div>
+      </div>
+    </div></article></main>
+
+<footer class="wrap">
+  <span>Deikson Camargo · Sorocaba, SP</span>
+  <div class="foot-links">
+    <a href="../index.html#projetos">Projetos</a>
+    <a href="../index.html#trabalho">Trabalho</a>
+    <a href="../index.html#trajetoria">Trajetória</a>
+    <a href="../index.html#topo">Voltar ao topo ↑</a>
+  </div>
+</footer>
+<script src="../js/site.js"></script>
+</body>
+</html>
