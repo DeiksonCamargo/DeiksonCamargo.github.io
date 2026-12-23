@@ -99,6 +99,18 @@ class Regras(unittest.TestCase):
             self.assertIn("SIL OPEN FONT LICENSE", ler(RAIZ / "fonts" / licenca))
         self.assertNotIn("fonts.googleapis", css)
 
+    def test_fotos(self):
+        html = ler(RAIZ / "index.html")
+        for nome in ("deikson.jpg", "deikson-evento.jpg"):
+            tag = re.search(rf'<img src="img/{nome}"[^>]*>', html)
+            self.assertIsNotNone(tag, nome)
+            for atributo in ("alt=", 'width="720"', 'height="900"'):
+                self.assertIn(atributo, tag[0])
+            dados = (RAIZ / "img" / nome).read_bytes()
+            self.assertEqual(dados[:2], b"\xff\xd8", nome)
+            self.assertNotIn(b"Exif", dados, nome)
+            self.assertLess(len(dados), 200_000, nome)
+
 
 if __name__ == "__main__":
     unittest.main()
