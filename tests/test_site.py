@@ -123,6 +123,7 @@ class Regras(unittest.TestCase):
     def test_icone(self):
         svg = ler(RAIZ / "img" / "icone.svg")
         self.assertNotIn("<text", svg)  # letras em traço, iguais em qualquer computador
+        self.assertIn('fill="#f4f4ef"/>', svg)  # fundo off-white
         for pagina in [RAIZ / "index.html", *(RAIZ / "projetos").glob("*.html")]:
             html = ler(pagina)
             prefixo = "" if pagina.name == "index.html" else "../"
