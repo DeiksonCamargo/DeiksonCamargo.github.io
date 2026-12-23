@@ -77,5 +77,14 @@
     });
   });
 
+  // fila do projeto de sentimento: um ciclo por vez
+  var botoes = todos(".ciclos button"), ciclos = todos(".ciclo");
+  function mostrar(n) {
+    ciclos.forEach(function (c, i) { c.hidden = i !== n; });
+    botoes.forEach(function (b, i) { b.setAttribute("aria-pressed", i === n); });
+  }
+  botoes.forEach(function (b, i) { b.addEventListener("click", function () { mostrar(i); }); });
+  if (botoes.length) mostrar(0);
+
   window.siteOk = true;
 })();

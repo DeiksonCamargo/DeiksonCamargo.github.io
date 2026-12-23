@@ -4,7 +4,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 PAGINAS = [RAIZ / "index.html", *(RAIZ / "projetos" / f"{n}.html"
-           for n in ("medalhao", "planejado-x-realizado", "curry-company", "midia-paga"))]
+           for n in ("medalhao", "planejado-x-realizado", "sentimento", "curry-company", "midia-paga"))]
 
 
 def ler(caminho):
@@ -49,7 +49,7 @@ class Regras(unittest.TestCase):
         self.assertLess(html.index('class="ferramentas"'), html.index('class="stats"'))
         self.assertEqual(re.findall(r'class="linha[^"]*" href="([^"]+)"', html),
                          ["projetos/medalhao.html", "projetos/planejado-x-realizado.html",
-                          "projetos/curry-company.html", "projetos/midia-paga.html"])
+                          "projetos/sentimento.html", "projetos/curry-company.html", "projetos/midia-paga.html"])
 
     def test_trajetoria(self):
         html = ler(RAIZ / "index.html")
@@ -72,6 +72,7 @@ class Regras(unittest.TestCase):
             "medalhao": ["https://github.com/DeiksonCamargo/pipeline-medalhao-dbt"],
             "planejado-x-realizado": ["https://github.com/DeiksonCamargo/planejado-x-realizado",
                                       "/planejado-x-realizado/"],
+            "sentimento": ["https://github.com/DeiksonCamargo/rag-sentimento-atendimento"],
             "curry-company": ["https://github.com/DeiksonCamargo/curry_company",
                               "../paineis/curry/index.html"],
             "midia-paga": ["https://lookerstudio.google.com/s/lJK9ZKPk3Sw"],
@@ -129,6 +130,12 @@ class Regras(unittest.TestCase):
         for trecho in ("73,2 milhões", "383,3 mil", "3,9 mil", "0,86%"):
             self.assertIn(trecho, html)
         self.assertNotIn("MyFitnessPal", html)
+
+    def test_sentimento_mostra_resultado_e_limites(self):
+        html = ler(RAIZ / "projetos" / "sentimento.html")
+        for trecho in ("9 de 9", "9 dos 17", "gabarito foi feito por IA", "sintéticas", "Apache 2.0", "Alerta a mais"):
+            self.assertIn(trecho, html)
+        self.assertEqual(html.count('class="ciclo"'), html.count('aria-controls="ciclo-'))
 
     def test_icone(self):
         dados = (RAIZ / "img" / "icone.png").read_bytes()
