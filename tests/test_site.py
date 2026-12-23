@@ -50,9 +50,9 @@ class Regras(unittest.TestCase):
         self.assertIn('class="btn btn-li" href="https://www.linkedin.com/in/deikson-camargo/"', html)
         self.assertNotIn('class="stats"', html)
         self.assertEqual(re.findall(r'class="linha[^"]*" href="([^"]+)"', html),
-                         ["projetos/planejado-x-realizado.html",
+                         ["projetos/medalhao.html",
+                          "projetos/planejado-x-realizado.html",
                           "projetos/sentimento.html",
-                          "projetos/medalhao.html",
                           "projetos/midia-paga.html",
                           "projetos/classificacao.html",
                           "projetos/curry-company.html"])
