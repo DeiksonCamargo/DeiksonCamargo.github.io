@@ -121,14 +121,13 @@ class Regras(unittest.TestCase):
         self.assertNotIn("MyFitnessPal", html)
 
     def test_icone(self):
-        svg = ler(RAIZ / "img" / "icone.svg")
-        self.assertNotIn("<text", svg)  # letras em traço, iguais em qualquer computador
-        self.assertIn('fill="#f4f4ef"/>', svg)  # fundo off-white
+        dados = (RAIZ / "img" / "icone.png").read_bytes()
+        self.assertEqual(dados[:8], b"\x89PNG\r\n\x1a\n")
+        self.assertEqual((int.from_bytes(dados[16:20], "big"), int.from_bytes(dados[20:24], "big")), (180, 180))
         for pagina in [RAIZ / "index.html", *(RAIZ / "projetos").glob("*.html")]:
             html = ler(pagina)
             prefixo = "" if pagina.name == "index.html" else "../"
-            self.assertIn(f'<link rel="icon" type="image/svg+xml" href="{prefixo}img/icone.svg">', html, pagina.name)
-            self.assertNotIn('href="data:,"', html)
+            self.assertIn(f'<link rel="icon" type="image/png" href="{prefixo}img/icone.png">', html, pagina.name)
 
 
 if __name__ == "__main__":
