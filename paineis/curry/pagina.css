@@ -1,0 +1,40 @@
+/* Só o que é deste painel. Cores, fontes e menu vêm do portfólio. */
+:root{--serie:#1c46d6}
+html[data-tema=grafite]{--serie:#5f86ff}
+.painel{padding-top:6.5rem;padding-bottom:4rem}
+.painel [hidden]{display:none}
+.painel section{padding:0}
+.painel h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.03em;line-height:1.1;margin:.6rem 0 .4rem}
+.painel h2{font-size:1.15rem;margin:2.4rem 0 .8rem}
+.sub,.total,.nota{color:var(--muted);line-height:1.6}
+.nota{font-size:.9rem;margin-top:.5rem}
+.visoes,.abas{display:flex;flex-wrap:wrap;gap:0 1.6rem;border-bottom:1px solid var(--line);margin-top:1.6rem}
+.visoes button,.abas button{font:inherit;font-weight:600;min-height:44px;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);cursor:pointer}
+.painel [aria-selected=true]{color:var(--ink);border-bottom-color:var(--serie)}
+.filtros{display:flex;flex-wrap:wrap;gap:1rem 3rem;margin:1.2rem 0 .6rem;align-items:flex-end}
+.filtros label{display:grid;gap:.4rem;min-width:min(20rem,100%)}
+.filtros input[type=range]{width:100%;accent-color:var(--serie);min-height:32px}
+.filtros fieldset{border:0}
+.filtros fieldset label{display:inline-flex;min-width:0;gap:.35rem;align-items:center;margin-right:1rem;min-height:32px}
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1.2rem;margin-top:1.4rem}
+.numeros div{border-top:2px solid var(--line);padding-top:.6rem}
+.numeros dt{font-size:.88rem;color:var(--muted)}
+.numeros dd{font-size:1.9rem;font-weight:700;font-variant-numeric:tabular-nums}
+.duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(26rem,100%),1fr));gap:0 2.4rem}
+.duas>*{min-width:0}
+.rolar{overflow:auto;max-height:26rem}
+.painel table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+.painel th,.painel td{padding:.45rem .8rem .45rem 0;border-bottom:1px solid var(--line);text-align:right}
+.painel th:first-child,.painel td:first-child{text-align:left}
+.painel th{font-weight:600;color:var(--muted);position:sticky;top:0;background:var(--bg)}
+.painel td a{color:inherit}
+.grafico svg{display:block;width:100%;height:auto;font-size:12px;fill:var(--muted)}
+.grafico line{stroke:var(--line)}
+.grafico rect,.grafico circle{fill:var(--serie)}
+.grafico polyline{fill:none;stroke:var(--serie);stroke-width:2}
+.barras{list-style:none;display:grid;gap:.5rem;font-variant-numeric:tabular-nums}
+.barras li{display:grid;grid-template-columns:8.5rem 1fr 5.5rem;gap:.7rem;align-items:center;font-size:.92rem}
+.barras i{display:block;height:14px;background:var(--serie);border-radius:0 3px 3px 0}
+.barras b{text-align:right;font-weight:600}
+#mapa{height:min(70vh,520px);border:1px solid var(--line);margin-top:1rem}
+@media(max-width:600px){.barras li{grid-template-columns:6.5rem 1fr 4.5rem}.painel table{font-size:.82rem}.painel th,.painel td{padding-right:.4rem}}

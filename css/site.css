@@ -96,15 +96,6 @@ section{padding:4.8rem 0}
 .stack b{color:var(--dark-ink);font-weight:600}
 @media(max-width:640px){
 }
-.pipe{background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.055) 52%,rgba(47,125,255,.1));border:1px solid rgba(190,216,255,.24);border-radius:var(--radius);padding:2.2rem;box-shadow:0 30px 70px -42px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.2);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);transform-style:preserve-3d;will-change:transform;position:relative}
-.pipe-title{font-size:.85rem;font-weight:600;color:var(--dark-muted);margin-bottom:2rem;display:flex;justify-content:space-between;gap:1rem}
-.pipe-title code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem;color:#9db9ec}
-.layer{display:flex;gap:1.1rem;position:relative;padding-bottom:2rem}
-.layer:last-child{padding-bottom:0}
-.layer::before{content:"";position:absolute;left:17px;top:38px;bottom:2px;width:1.5px;background:linear-gradient(180deg,rgba(185,210,255,.55),rgba(47,125,255,.18))}
-.layer:last-child::before{display:none}
-.layer h4{font-size:1.08rem;letter-spacing:-.01em;padding-top:.35rem}
-.layer p{color:var(--dark-muted);font-size:.93rem;line-height:1.6;margin-top:.3rem;max-width:40ch}
 @media(max-width:920px){
 .dark{padding:4.6rem 0}
 }
@@ -170,7 +161,6 @@ html[data-tema=grafite]{color-scheme:dark;
   --glass-shadow:0 24px 70px -38px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08);
   --page-bg:radial-gradient(900px 520px at 88% -8%,rgba(92,130,255,.14),transparent 62%),linear-gradient(180deg,#101115,#0c0d10)}
 html[data-tema=papel] .dark,html[data-tema=grafite] .dark{background:radial-gradient(760px 420px at 92% 0%,rgba(59,102,240,.20),transparent 62%),linear-gradient(160deg,#0e0f12,#171a22);border-color:rgba(255,255,255,.08)}
-html .pipe{transform:none!important}
 .tema-btn{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);font-size:1.05rem;color:var(--ink)}
 .btn-li,html[data-tema] .btn-li{background:#0a66c2;color:#fff}
 .btn-gh,html[data-tema] .btn-gh{background:#0e0f12;color:#fff;border:1px solid rgba(255,255,255,.28)}
@@ -181,8 +171,6 @@ html .pipe{transform:none!important}
 .ferramentas dt{font-weight:700;font-size:.92rem}
 .ferramentas dd{margin:0;display:flex;flex-wrap:wrap;gap:.45rem}
 .ferramentas span{border:1px solid var(--line);border-radius:999px;padding:.2rem .75rem;font-size:.86rem;color:var(--muted)}
-.layer .moeda{width:52px;height:52px;flex:none;position:relative;z-index:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
-.layer::before{left:25px;top:54px}
 .lista{border-top:1px solid var(--dark-line)}
 .linha{display:flex;justify-content:space-between;align-items:center;gap:2rem;padding:1.8rem 0;border-bottom:1px solid var(--dark-line);color:inherit;text-decoration:none}
 .linha h3{font-size:1.45rem;margin:.2rem 0 .4rem}
@@ -305,3 +293,4 @@ html .pipe{transform:none!important}
 .texto p{color:var(--dark-muted);line-height:1.75;font-size:1.05rem;max-width:62ch;margin-bottom:1.1rem}
 .texto b{color:var(--dark-ink);font-weight:600}
 .pagina .stack{margin:2rem 0 1.8rem;line-height:1.9}
+.pagina-grid:not(.com-diagrama) > .achados{margin-top:2.8rem}

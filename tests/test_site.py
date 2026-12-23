@@ -1,3 +1,4 @@
+import json
 import re
 import unittest
 from pathlib import Path
@@ -49,9 +50,12 @@ class Regras(unittest.TestCase):
         self.assertIn('class="btn btn-li" href="https://www.linkedin.com/in/deikson-camargo/"', html)
         self.assertNotIn('class="stats"', html)
         self.assertEqual(re.findall(r'class="linha[^"]*" href="([^"]+)"', html),
-                         ["projetos/medalhao.html", "projetos/planejado-x-realizado.html",
-                          "projetos/sentimento.html", "projetos/classificacao.html",
-                          "projetos/curry-company.html", "projetos/midia-paga.html"])
+                         ["projetos/planejado-x-realizado.html",
+                          "projetos/sentimento.html",
+                          "projetos/medalhao.html",
+                          "projetos/midia-paga.html",
+                          "projetos/classificacao.html",
+                          "projetos/curry-company.html"])
 
     def test_trajetoria(self):
         html = ler(RAIZ / "index.html")
@@ -153,12 +157,9 @@ class Regras(unittest.TestCase):
     def test_painel_curry(self):
         painel = RAIZ / "paineis" / "curry"
         html = ler(painel / "index.html")
-        arquivos = re.findall(r'url: "\./([^"]+)"', html)
-        self.assertEqual(len(arquivos), 6)
-        for nome in arquivos:
-            self.assertTrue((painel / nome).is_file(), nome)
-        for pagina in (painel / "pages").glob("*.py"):
-            self.assertNotIn("pd.datetime(", ler(pagina), pagina.name)
+        dados = json.loads(ler(painel / "dados.json"))
+        self.assertEqual({len(c) for c in dados["linhas"].values()}, {41419})
+        self.assertNotIn("stlite", html)
         self.assertIn('href="../../img/icone.png"', html)
         self.assertIn("/paineis/curry/index.html", ler(RAIZ / "404.html"))
         self.assertNotIn("streamlit.app", ler(RAIZ / "projetos" / "curry-company.html"))
