@@ -46,10 +46,11 @@ class Regras(unittest.TestCase):
             self.assertIn(f'id="{ancora}"', html)
         self.assertIn('class="btn btn-gh" href="https://github.com/DeiksonCamargo"', html)
         self.assertIn('class="btn btn-li" href="https://www.linkedin.com/in/deikson-camargo/"', html)
-        self.assertLess(html.index('class="ferramentas"'), html.index('class="stats"'))
+        self.assertNotIn('class="stats"', html)
         self.assertEqual(re.findall(r'class="linha[^"]*" href="([^"]+)"', html),
                          ["projetos/medalhao.html", "projetos/planejado-x-realizado.html",
-                          "projetos/sentimento.html", "projetos/curry-company.html", "projetos/midia-paga.html"])
+                          "projetos/sentimento.html", "projetos/classificacao.html",
+                          "projetos/curry-company.html", "projetos/midia-paga.html"])
 
     def test_trajetoria(self):
         html = ler(RAIZ / "index.html")
@@ -73,6 +74,8 @@ class Regras(unittest.TestCase):
             "planejado-x-realizado": ["https://github.com/DeiksonCamargo/planejado-x-realizado",
                                       "/planejado-x-realizado/"],
             "sentimento": ["https://github.com/DeiksonCamargo/rag-sentimento-atendimento"],
+            "classificacao": ["https://github.com/DeiksonCamargo/classificacao-avaliacoes-produtos",
+                              "/classificacao-avaliacoes-produtos/"],
             "curry-company": ["https://github.com/DeiksonCamargo/curry_company",
                               "../paineis/curry/index.html"],
             "midia-paga": ["https://lookerstudio.google.com/s/lJK9ZKPk3Sw"],

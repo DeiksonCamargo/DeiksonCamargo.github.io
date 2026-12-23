@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="papel">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classificação de avaliações: modelo clássico x LLM | Deikson Camargo</title>
+<meta name="description" content="Quantos exemplos etiquetados um modelo clássico precisa para alcançar um LLM que não viu nenhum?">
+<meta property="og:title" content="Classificação de avaliações: modelo clássico x LLM | Deikson Camargo">
+<meta property="og:description" content="Quantos exemplos etiquetados um modelo clássico precisa para alcançar um LLM que não viu nenhum?">
+<link rel="icon" type="image/png" href="../img/icone.png">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/tema.js"></script>
+</head>
+<body>
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="../index.html#topo"><i></i>Deikson Camargo</a>
+    <div class="nav-links">
+      <a href="../index.html#projetos">Projetos</a>
+      <a href="../index.html#trabalho">Trabalho</a>
+      <a href="../index.html#trajetoria">Trajetória</a>
+      <a href="../index.html#contato">Contato</a>
+      <button class="tema-btn" type="button">◐</button>
+      <a class="nav-cta" href="https://www.linkedin.com/in/deikson-camargo/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap pagina-wrap"><article class="pagina"><a class="voltar" href="../index.html#projetos">Voltar aos projetos</a><p class="cat">Machine learning, avaliação de modelos</p><h1>Classificação de avaliações: modelo clássico x LLM</h1><div class="pagina-grid com-diagrama"><div><dl class="pmr">
+  <div><dt>Propósito</dt><dd>Saber quando vale pagar por um LLM em vez de treinar um modelo clássico para classificar avaliações de produtos em português.</dd></div>
+  <div><dt>O que fiz</dt><dd>Treinei o modelo clássico (TF-IDF com regressão logística) com <b>100 a 7.002 exemplos</b> etiquetados por pessoas e comparei com o <b>Claude Haiku</b>, que recebeu só a definição das quatro classes. Os dois nas mesmas 500 avaliações.</dd></div>
+  <div><dt>Resultado</dt><dd>Nem com todos os exemplos o clássico alcançou o LLM: <b>0,85 contra 0,92</b> de F1 macro, uma nota de 0 a 1 que pesa as classes por igual.</dd></div>
+</dl><p class="stack"><b>Ferramentas</b> &nbsp;Python, scikit-learn, Claude, JavaScript</p><a class="btn btn-gh" href="https://github.com/DeiksonCamargo/classificacao-avaliacoes-produtos" target="_blank" rel="noopener">Ver repositório no GitHub <span class="arr">↗</span></a> <a class="btn btn-ghost" href="/classificacao-avaliacoes-produtos/">Abrir o resultado</a></div><div class="achados">
+<h2>O que a comparação mostrou</h2>
+<ul>
+<li>A maior distância está nas avaliações que elogiam e reclamam ao mesmo tempo: 0,73 contra 0,92.</li>
+<li>O LLM sairia por cerca de US$ 0,13 a cada 1.000 avaliações.</li>
+<li>Etiquetar os 7.002 exemplos levaria 58 horas, supondo 30 segundos por avaliação.</li>
+</ul>
+<h2>Até onde dá para confiar</h2>
+<ul>
+<li>A base é pública há anos, e o LLM pode ter visto esses textos no treinamento.</li>
+<li>São avaliações de 2018, de uma loja só.</li>
+<li>O LLM foi chamado pelo Claude Code, então o custo é estimado.</li>
+</ul>
+</div></div></article></main>
+
+<footer class="wrap">
+  <span>Deikson Camargo · Sorocaba, SP</span>
+  <div class="foot-links">
+    <a href="../index.html#projetos">Projetos</a>
+    <a href="../index.html#trabalho">Trabalho</a>
+    <a href="../index.html#trajetoria">Trajetória</a>
+    <a href="../index.html#topo">Voltar ao topo ↑</a>
+  </div>
+</footer>
+<script src="../js/site.js"></script>
+</body>
+</html>
