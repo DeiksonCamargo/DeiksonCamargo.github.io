@@ -51,12 +51,16 @@ class Regras(unittest.TestCase):
 
     def test_trajetoria(self):
         html = ler(RAIZ / "index.html")
-        periodo = r'data-de="(\d+)" data-ate="(\d+)"'
-        empregos = [tuple(map(int, m)) for m in re.findall(r'class="emprego" ' + periodo, html)]
-        cursos = [tuple(map(int, m)) for m in re.findall(r'<li ' + periodo, html)]
-        na_epoca = [sum(1 for de, ate in cursos if de <= b and ate >= a) for a, b in empregos]
-        self.assertEqual(na_epoca, [5, 4, 1, 1, 1, 0])
+        colunas = re.findall(r'<div class="coluna">.*?</ol>', html, flags=re.S)
+        self.assertEqual(len(colunas), 2)
+        for coluna, total, primeiros in zip(colunas, (6, 8), (
+                ["Analista Business OPS", "Analista comercial e de dados"],
+                ["MBA em Data Science, IA e Analytics", "Formação Engenheiro de IA"])):
+            itens = re.findall(r'<li( class="extra")?>.*?<h4>(.*?)</h4>', coluna, flags=re.S)
+            self.assertEqual(len(itens), total)
+            self.assertEqual([t for extra, t in itens if not extra], primeiros)
         self.assertIn("Registro em carteira como mecânico", html)
+        self.assertIn("DascIA", html)
 
     def test_projetos(self):
         links = {

@@ -67,42 +67,15 @@
     });
   });
 
-  // trajetória: mostra os cursos que aconteceram durante o trabalho escolhido
-  var painel = document.querySelector(".estudos");
-  if (painel) {
-    var jornada = document.querySelector(".jornada");
-    var empregos = todos(".emprego"), cursos = todos("li", painel);
-    var titulo = painel.querySelector("h3"), vazio = painel.querySelector(".vazio");
-    var alternar = painel.querySelector(".todos");
-    var estreito = matchMedia("(max-width:820px)");
-    var atual = empregos[0], tudo = false;
-    var mostrar = function () {
-      var de = +atual.dataset.de, ate = +atual.dataset.ate, n = 0;
-      empregos.forEach(function (e) { e.setAttribute("aria-pressed", e === atual); });
-      cursos.forEach(function (c) {
-        var visivel = tudo || (+c.dataset.de <= ate && +c.dataset.ate >= de);
-        c.hidden = !visivel;
-        if (visivel) n++;
-      });
-      titulo.textContent = tudo ? "Toda a formação" : "O que eu estudava nessa época";
-      vazio.hidden = n > 0;
-      alternar.textContent = tudo ? "Ver só o período selecionado" : "Ver toda a formação";
-      // só move quando muda de lugar, para não perder o foco do teclado
-      var destino = estreito.matches ? atual.parentNode : jornada;
-      if (painel.parentNode !== destino) destino.appendChild(painel);
-    };
-    empregos.forEach(function (e) {
-      e.addEventListener("click", function () {
-        // o painel muda de lugar e empurra a página: mantém o item tocado onde estava
-        var antes = e.getBoundingClientRect().top;
-        atual = e; tudo = false; mostrar();
-        scrollBy({ top: e.getBoundingClientRect().top - antes, behavior: "instant" });
-      });
+  // trajetória: os dois mais recentes à vista, o resto sob demanda
+  todos(".ver-mais").forEach(function (b) {
+    var fechado = b.textContent;
+    b.addEventListener("click", function () {
+      var aberta = b.parentNode.classList.toggle("aberta");
+      b.setAttribute("aria-expanded", aberta);
+      b.textContent = aberta ? "Ver menos" : fechado;
     });
-    alternar.addEventListener("click", function () { tudo = !tudo; mostrar(); });
-    estreito.addEventListener("change", mostrar);
-    mostrar();
-  }
+  });
 
   window.siteOk = true;
 })();

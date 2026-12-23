@@ -227,36 +227,23 @@ html .pipe{transform:none!important}
 .ferramentas div{grid-template-columns:1fr;gap:.35rem}
 .linha{flex-direction:column;align-items:flex-start;gap:1rem}
 }
-.jornada{display:grid;grid-template-columns:1.15fr 1fr;gap:3rem;align-items:start}
-.empregos{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
-.emprego{display:grid;gap:.15rem;width:100%;text-align:left;padding:1rem 1.2rem 1rem 1.6rem;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;position:relative;border-radius:0 14px 14px 0}
-.emprego::before{content:"";position:absolute;left:-8px;top:1.35rem;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
-.emprego:hover{background:var(--accent-soft)}
-.emprego[aria-pressed=true]{background:var(--accent-soft)}
-.emprego[aria-pressed=true]::before{background:var(--accent)}
-.emprego .quando,.estudos .quando{font-size:.82rem;color:var(--faint)}
-.emprego .cargo{font-size:1.2rem;font-weight:700}
-.emprego .empresa{color:var(--muted)}
-.emprego .selo{justify-self:start;margin-top:.45rem;font-size:.8rem;font-weight:600;color:var(--accent);border:1px solid currentColor;border-radius:999px;padding:.1rem .7rem}
-.emprego .detalhe{display:block;margin-top:.7rem;color:var(--muted);max-width:52ch}
-.js .emprego .detalhe{display:none}
-.js .emprego[aria-pressed=true] .detalhe{display:block}
-.estudos{position:sticky;top:6rem;border:1px solid var(--line);border-radius:20px;padding:1.6rem;background:var(--bg2)}
-.estudos h3{font-size:1.05rem;margin-bottom:.4rem}
-.estudos ul{list-style:none;margin:0;padding:0}
-.estudos li{display:grid;padding:.85rem 0;border-bottom:1px solid var(--line)}
-.estudos li span{color:var(--muted);font-size:.92rem}
-.estudos li[hidden]{display:none}
-.estudos .vazio{color:var(--muted);padding:.8rem 0}
-.estudos .todos{display:none;margin-top:1rem;background:none;border:0;padding:0;color:var(--accent);font:inherit;font-weight:600;cursor:pointer}
 .pagina .btn{margin-right:.5rem}
-@media(max-width:820px){
-.jornada{grid-template-columns:1fr}
-.estudos{position:static;margin:.4rem 0 1rem 1rem}
-}
-.js .estudos .todos{display:inline-block}
 .js .rv{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
 .pagina-wrap{padding-top:7rem;padding-bottom:4rem}
 .pagina .aviso{margin-top:.8rem;font-size:.85rem;color:#b9bcc4}
 @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+.colunas{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
+.coluna h3{font-size:1.15rem;margin-bottom:1.6rem;padding-bottom:.8rem;border-bottom:1px solid var(--line)}
+.coluna ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.coluna li{position:relative;padding:0 0 2rem 1.6rem}
+.coluna li::before{content:"";position:absolute;left:-7px;top:.35rem;width:8px;height:8px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.coluna .quando{font-size:.85rem;color:var(--muted)}
+.coluna h4{font-size:1.2rem;margin:.15rem 0 .3rem}
+.coluna li p:last-child{color:var(--muted);line-height:1.65;max-width:48ch}
+.coluna li p b{color:var(--ink)}
+.ver-mais{display:none;min-height:44px;padding:.6rem 1.2rem;border:1px solid var(--line);border-radius:999px;font:inherit;font-weight:600;font-size:.92rem;color:var(--ink);background:var(--bg2);cursor:pointer}
+.js .ver-mais{display:inline-block}
+.js .coluna li.extra{display:none}
+.js .coluna.aberta li.extra{display:block}
+@media(max-width:820px){.colunas{grid-template-columns:1fr;gap:2.8rem}}
