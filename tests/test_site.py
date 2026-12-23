@@ -111,6 +111,13 @@ class Regras(unittest.TestCase):
             self.assertNotIn(b"Exif", dados, nome)
             self.assertLess(len(dados), 200_000, nome)
 
+    def test_midia_vai_direto_ao_painel(self):
+        html = ler(RAIZ / "projetos" / "midia-paga.html")
+        self.assertNotIn("datascienceportfol", html)
+        for trecho in ("73,2 milhões", "383,3 mil", "3,9 mil", "0,86%"):
+            self.assertIn(trecho, html)
+        self.assertNotIn("MyFitnessPal", html)
+
 
 if __name__ == "__main__":
     unittest.main()

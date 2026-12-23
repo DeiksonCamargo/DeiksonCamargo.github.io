@@ -255,3 +255,6 @@ html .pipe{transform:none!important}
 .momento img{width:min(320px,100%)}
 .momento figcaption{font-size:.95rem;color:var(--muted);max-width:28ch;line-height:1.6}
 @media(max-width:700px){.hero-topo{grid-template-columns:1fr;gap:1.8rem}.retrato{width:min(280px,80%)}}
+.achados h2{font-size:1.15rem;margin:0 0 .8rem}
+.achados ul{margin:0 0 2rem;padding-left:1.1rem;line-height:1.65}
+.achados li{margin-bottom:.5rem}
