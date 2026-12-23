@@ -101,7 +101,9 @@ class Regras(unittest.TestCase):
 
     def test_fotos(self):
         html = ler(RAIZ / "index.html")
-        for nome, altura in (("deikson.jpg", 900), ("deikson-evento.jpg", 1280)):
+        self.assertNotIn("deikson-evento", html)
+        self.assertFalse((RAIZ / "img" / "deikson-evento.jpg").exists())
+        for nome, altura in (("deikson.jpg", 900),):
             tag = re.search(rf'<img src="img/{nome}"[^>]*>', html)
             self.assertIsNotNone(tag, nome)
             for atributo in ("alt=", 'width="720"', f'height="{altura}"'):
