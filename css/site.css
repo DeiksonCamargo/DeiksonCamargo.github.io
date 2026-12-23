@@ -277,3 +277,34 @@ html .pipe{transform:none!important}
 .traco polyline{fill:none;stroke:rgba(255,255,255,.34);stroke-width:1.6}
 .n-positivo{fill:#5fcf9a}.n-neutro{fill:#9aa0ad}.n-negativo{fill:#f0b45a}.n-critico{fill:#ff6b5e}
 @media(max-width:820px){.casos li{grid-template-columns:1fr;gap:.9rem}.quem{display:flex;justify-content:space-between;align-items:center}}
+
+/* Celular: menu com Projetos, foto na largura toda e menos rolagem até os projetos. */
+@media(max-width:700px){
+.nav-links{gap:.7rem}
+.nav-in .logo{white-space:nowrap;font-size:.95rem}
+.nav-links a[href$="#projetos"]:not(.nav-cta){display:block}
+.hero{padding-top:92px}
+.hero-meta{flex-direction:column;gap:.15rem;padding-bottom:1rem}
+.hero-topo{gap:1.4rem;padding-top:1.4rem}
+.retrato{width:100%}
+.retrato img{aspect-ratio:1/1;object-fit:cover;object-position:50% 30%}
+.hero-sub{padding:1.6rem 0 2rem;gap:1.4rem}
+.hero-ctas{display:grid;grid-template-columns:1fr 1fr}
+.hero-ctas .btn{justify-content:center}
+.hero-ctas .btn-ghost{grid-column:1/-1;order:-1}
+.ferramentas dd{display:block;line-height:1.6}
+.ferramentas dd span{display:inline;border:0;padding:0;background:none;font-size:.9rem}
+.ferramentas dd span:not(:last-child)::after{content:", "}
+}
+@media(max-width:420px){.nav-links a.nav-cta,html[data-tema] .nav-links a.nav-cta{display:none}}
+@media(max-width:700px){
+.hero,#projetos .sec-head,#projetos .linha{text-align:center}
+.hero-meta,#projetos .linha{align-items:center;justify-items:center;justify-content:center}
+.hero h1,.retrato{margin-inline:auto}
+.hero-sub p.lead,#projetos .sec-head p{margin-inline:auto}
+.ferramentas,.ferramentas>div{justify-items:center;text-align:center;grid-template-columns:1fr}
+.stats{text-align:center}
+.stat{align-items:center}
+.stat .t{margin-inline:auto}
+}
+@media(max-width:700px){.sec-head{align-items:center;text-align:center}.sec-head h2,.sec-head p{margin-inline:auto}}
