@@ -73,6 +73,13 @@ class Regras(unittest.TestCase):
                 self.assertIn(f"<dt>{titulo}</dt>", html)
             self.assertIn('href="../index.html#projetos"', html)
 
+    def test_estilo_completo(self):
+        css = ler(RAIZ / "css" / "site.css")
+        for nome in re.findall(r"animation:\s*([a-z][\w-]*)", css):
+            if nome != "none":
+                self.assertIn(f"@keyframes {nome}", css)
+        self.assertRegex(css, r"\.row-body>div\{overflow:hidden")
+
 
 if __name__ == "__main__":
     unittest.main()
