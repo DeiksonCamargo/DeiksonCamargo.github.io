@@ -1,0 +1,78 @@
+import re
+import unittest
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+PAGINAS = [RAIZ / "index.html", *(RAIZ / "projetos" / f"{n}.html"
+           for n in ("medalhao", "curry-company", "midia-paga"))]
+
+
+def ler(caminho):
+    return caminho.read_text(encoding="utf-8")
+
+
+def texto_visivel(html):
+    return re.sub(r"<(script|style)[^>]*>.*?</\1>|<!--.*?-->|<[^>]+>", " ", html, flags=re.S)
+
+
+class Regras(unittest.TestCase):
+    def test_paginas_existem(self):
+        for p in PAGINAS:
+            self.assertTrue(p.is_file(), p)
+
+    def test_sem_travessao(self):
+        for p in PAGINAS:
+            self.assertNotRegex(texto_visivel(ler(p)), "[\u2014\u2013]| -- ", p.name)
+
+    def test_sem_contato_privado_nem_rastreio(self):
+        for p in PAGINAS:
+            html = ler(p)
+            self.assertNotRegex(html, r"[\w.]+@[\w-]+\.\w+|\(\d{2}\)\s?9?\d{4}-?\d{4}")
+            self.assertNotRegex(html, r"googletagmanager|google-analytics|<form")
+
+    def test_nada_carregado_de_fora(self):
+        for p in PAGINAS:
+            self.assertNotRegex(ler(p), r'<(script|img|iframe)[^>]+src="https?:|<link[^>]+href="https?:', p.name)
+
+    def test_links_internos_resolvem(self):
+        for p in PAGINAS:
+            for alvo in re.findall(r'(?:href|src)="(?!https?:|data:|#)([^"#]+)', ler(p)):
+                self.assertTrue((p.parent / alvo).resolve().exists(), f"{p.name}: {alvo}")
+
+    def test_inicio(self):
+        html = ler(RAIZ / "index.html")
+        for ancora in ("projetos", "trabalho", "trajetoria", "contato"):
+            self.assertIn(f'id="{ancora}"', html)
+        self.assertIn('class="btn btn-gh" href="https://github.com/DeiksonCamargo"', html)
+        self.assertIn('class="btn btn-li" href="https://www.linkedin.com/in/deikson-camargo/"', html)
+        self.assertLess(html.index('class="ferramentas"'), html.index('class="stats"'))
+        self.assertEqual(re.findall(r'class="linha[^"]*" href="([^"]+)"', html),
+                         ["projetos/medalhao.html", "projetos/curry-company.html", "projetos/midia-paga.html"])
+
+    def test_trajetoria(self):
+        html = ler(RAIZ / "index.html")
+        periodo = r'data-de="(\d+)" data-ate="(\d+)"'
+        empregos = [tuple(map(int, m)) for m in re.findall(r'class="emprego" ' + periodo, html)]
+        cursos = [tuple(map(int, m)) for m in re.findall(r'<li ' + periodo, html)]
+        na_epoca = [sum(1 for de, ate in cursos if de <= b and ate >= a) for a, b in empregos]
+        self.assertEqual(na_epoca, [5, 4, 1, 1, 1, 0])
+        self.assertIn("Registro em carteira como mecânico", html)
+
+    def test_projetos(self):
+        links = {
+            "medalhao": ["https://github.com/DeiksonCamargo/pipeline-medalhao-dbt"],
+            "curry-company": ["https://github.com/DeiksonCamargo/curry_company",
+                              "https://dashb-curry-company-dk.streamlit.app/"],
+            "midia-paga": ["https://lookerstudio.google.com/s/lJK9ZKPk3Sw"],
+        }
+        for nome, esperados in links.items():
+            html = ler(RAIZ / "projetos" / f"{nome}.html")
+            for url in esperados:
+                self.assertIn(f'href="{url}"', html)
+            for titulo in ("Propósito", "O que fiz", "Resultado"):
+                self.assertIn(f"<dt>{titulo}</dt>", html)
+            self.assertIn('href="../index.html#projetos"', html)
+
+
+if __name__ == "__main__":
+    unittest.main()
