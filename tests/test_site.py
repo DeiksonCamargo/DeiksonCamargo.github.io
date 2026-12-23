@@ -38,7 +38,7 @@ class Regras(unittest.TestCase):
     def test_links_internos_resolvem(self):
         for p in PAGINAS:
             # caminho que começa com / é outro repositório, publicado no mesmo domínio
-            for alvo in re.findall(r'(?:href|src)="(?!https?:|data:|mailto:|#|/)([^"#]+)', ler(p)):
+            for alvo in re.findall(r'(?:href|src)="(?!https?:|data:|mailto:|#|/)([^"#?]+)', ler(p)):
                 self.assertTrue((p.parent / alvo).resolve().exists(), f"{p.name}: {alvo}")
 
     def test_inicio(self):
