@@ -69,7 +69,7 @@ class Regras(unittest.TestCase):
 
     def test_projetos(self):
         links = {
-            "medalhao": ["https://github.com/DeiksonCamargo/pipeline-medalhao-dbt"],
+            "medalhao": ["https://github.com/DeiksonCamargo/pipeline-medalhao-dbt", "/pipeline-medalhao-dbt/"],
             "planejado-x-realizado": ["https://github.com/DeiksonCamargo/planejado-x-realizado",
                                       "/planejado-x-realizado/"],
             "sentimento": ["https://github.com/DeiksonCamargo/rag-sentimento-atendimento"],
