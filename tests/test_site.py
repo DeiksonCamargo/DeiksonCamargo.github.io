@@ -69,7 +69,7 @@ class Regras(unittest.TestCase):
         links = {
             "medalhao": ["https://github.com/DeiksonCamargo/pipeline-medalhao-dbt"],
             "curry-company": ["https://github.com/DeiksonCamargo/curry_company",
-                              "https://dashb-curry-company-dk.streamlit.app/"],
+                              "../paineis/curry/index.html"],
             "midia-paga": ["https://lookerstudio.google.com/s/lJK9ZKPk3Sw"],
         }
         for nome, esperados in links.items():
@@ -130,6 +130,19 @@ class Regras(unittest.TestCase):
             html = ler(pagina)
             prefixo = "" if pagina.name == "index.html" else "../"
             self.assertIn(f'<link rel="icon" type="image/png" href="{prefixo}img/icone.png">', html, pagina.name)
+
+    def test_painel_curry(self):
+        painel = RAIZ / "paineis" / "curry"
+        html = ler(painel / "index.html")
+        arquivos = re.findall(r'url: "\./([^"]+)"', html)
+        self.assertEqual(len(arquivos), 6)
+        for nome in arquivos:
+            self.assertTrue((painel / nome).is_file(), nome)
+        for pagina in (painel / "pages").glob("*.py"):
+            self.assertNotIn("pd.datetime(", ler(pagina), pagina.name)
+        self.assertIn('href="../../img/icone.png"', html)
+        self.assertIn("/paineis/curry/index.html", ler(RAIZ / "404.html"))
+        self.assertNotIn("streamlit.app", ler(RAIZ / "projetos" / "curry-company.html"))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curry Company</title>
+<link rel="icon" type="image/png" href="../../img/icone.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.css"></head>
+<body><div id="root"></div>
+<script type="module">
+import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.js";
+mount({ requirements: ["plotly", "folium", "streamlit-folium", "haversine"], entrypoint: "Home.py", files: {
+    "Home.py": { url: "./Home.py" },
+    "logo.jpg": { url: "./logo.jpg" },
+    "dataset/train.csv": { url: "./dataset/train.csv" },
+    "pages/1_Visão_Empresa.py": { url: "./pages/1_Visão_Empresa.py" },
+    "pages/2_Visão_Entregadores.py": { url: "./pages/2_Visão_Entregadores.py" },
+    "pages/3_Visão_Restaurantes.py": { url: "./pages/3_Visão_Restaurantes.py" }
+} }, document.getElementById("root"));
+</script></body></html>
