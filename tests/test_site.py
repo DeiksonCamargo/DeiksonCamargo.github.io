@@ -80,6 +80,10 @@ class Regras(unittest.TestCase):
                 self.assertIn(f"@keyframes {nome}", css)
         self.assertRegex(css, r"\.row-body>div\{overflow:hidden")
 
+    def test_avisa_dados_de_curso(self):
+        for nome in ("curry-company", "midia-paga"):
+            self.assertIn("dados de curso", ler(RAIZ / "projetos" / f"{nome}.html"), nome)
+
 
 if __name__ == "__main__":
     unittest.main()
