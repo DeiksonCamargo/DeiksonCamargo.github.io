@@ -62,6 +62,8 @@ class Regras(unittest.TestCase):
         self.assertIn("Registro em carteira como mecânico", html)
         self.assertIn("DascIA Academy, com Anwar Hermuche", html)
         self.assertIn("Mai/2025 até hoje", html)
+        self.assertNotIn("vitalício", html)
+        self.assertNotIn("Em andamento, com", html)
 
     def test_projetos(self):
         links = {
