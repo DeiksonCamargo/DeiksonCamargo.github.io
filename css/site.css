@@ -251,7 +251,7 @@ html .pipe{transform:none!important}
 .hero .hero-topo h1{padding-top:0}
 .retrato{margin:0}
 .retrato img,.momento img{display:block;width:100%;height:auto;border-radius:22px;border:1px solid var(--line)}
-.momento{display:flex;align-items:flex-end;gap:1.4rem;margin:3rem 0 0}
-.momento img{width:min(300px,100%)}
+.momento{display:flex;flex-direction:column;align-items:center;gap:1rem;margin:3.5rem 0 0;text-align:center}
+.momento img{width:min(320px,100%)}
 .momento figcaption{font-size:.95rem;color:var(--muted);max-width:28ch;line-height:1.6}
-@media(max-width:700px){.hero-topo{grid-template-columns:1fr;gap:1.8rem}.retrato{width:min(280px,80%)}.momento{flex-direction:column;align-items:flex-start}}
+@media(max-width:700px){.hero-topo{grid-template-columns:1fr;gap:1.8rem}.retrato{width:min(280px,80%)}}

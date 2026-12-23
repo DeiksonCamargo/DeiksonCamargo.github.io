@@ -101,10 +101,10 @@ class Regras(unittest.TestCase):
 
     def test_fotos(self):
         html = ler(RAIZ / "index.html")
-        for nome in ("deikson.jpg", "deikson-evento.jpg"):
+        for nome, altura in (("deikson.jpg", 900), ("deikson-evento.jpg", 1280)):
             tag = re.search(rf'<img src="img/{nome}"[^>]*>', html)
             self.assertIsNotNone(tag, nome)
-            for atributo in ("alt=", 'width="720"', 'height="900"'):
+            for atributo in ("alt=", 'width="720"', f'height="{altura}"'):
                 self.assertIn(atributo, tag[0])
             dados = (RAIZ / "img" / nome).read_bytes()
             self.assertEqual(dados[:2], b"\xff\xd8", nome)
