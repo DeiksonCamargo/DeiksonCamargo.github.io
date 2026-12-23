@@ -8,7 +8,7 @@
 <meta property="og:title" content="Planejado x realizado: a semana de um escritório | Deikson Camargo">
 <meta property="og:description" content="Do que foi combinado na segunda, quanto saiu até sexta? Um hub da semana para um escritório contábil fictício, com APIs simuladas e oito semanas.">
 <link rel="icon" type="image/png" href="../img/icone.png">
-<link rel="stylesheet" href="../css/site.css?v=4">
+<link rel="stylesheet" href="../css/site.css?v=5">
 <script src="../js/tema.js"></script>
 </head>
 <body>
@@ -26,20 +26,11 @@
   </div>
 </nav>
 
-<main class="wrap pagina-wrap"><article class="pagina"><a class="voltar" href="../index.html#projetos">Voltar aos projetos</a><p class="cat">Engenharia de dados</p><h1>Planejado x realizado</h1><div class="pagina-grid com-diagrama"><div><dl class="pmr">
-          <div>
-            <dt>Propósito</dt>
-            <dd>Mostrar como dados de duas ferramentas viram uma decisão de segunda e uma resposta de sexta: <b>do que foi planejado, quanto saiu</b>, e quanto do trabalho entrou depois.</dd>
-          </div>
-          <div>
-            <dt>O que fiz</dt>
-            <dd><b>APIs simuladas</b> no formato público do Acessórias e da Huggy, mais uma fonte interna inventada, com carga incremental, paginação e limite de requisições. O dbt guarda cada mudança de estado e reconstrói o que estava aberto no corte da semana, mesmo com feriado.</dd>
-          </div>
-          <div>
-            <dt>Resultado</dt>
-            <dd><b>Hub navegável</b> com squads, comitês, quadro da semana, atas, processos e dashboards com SLA em horário útil. Um cálculo independente confere cada item da gold.</dd>
-          </div>
-        </dl><p class="stack"><b>Ferramentas</b> &nbsp;Python, PostgreSQL, Docker, dbt, JavaScript</p><p class="aviso">Escritório e dados fictícios. Sem vínculo com o Acessórias ou a Huggy.</p><a class="btn btn-ghost" href="/planejado-x-realizado/">Abrir o hub</a> <a class="btn btn-gh" href="https://github.com/DeiksonCamargo/planejado-x-realizado" target="_blank" rel="noopener">Ver repositório no GitHub <span class="arr">↗</span></a></div><div class="pipe rv" style="--d:.12s">
+<main class="wrap pagina-wrap"><article class="pagina"><a class="voltar" href="../index.html#projetos">Voltar aos projetos</a><p class="cat">Engenharia de dados</p><h1>Planejado x realizado</h1><div class="pagina-grid com-diagrama"><div><div class="texto">
+  <p>Mostrar como dados de duas ferramentas viram uma decisão de segunda e uma resposta de sexta: <b>do que foi planejado, quanto saiu</b>, e quanto do trabalho entrou depois.</p>
+  <p><b>APIs simuladas</b> no formato público do Acessórias e da Huggy, mais uma fonte interna inventada, com carga incremental, paginação e limite de requisições. O dbt guarda cada mudança de estado e reconstrói o que estava aberto no corte da semana, mesmo com feriado.</p>
+  <p><b>Hub navegável</b> com squads, comitês, quadro da semana, atas, processos e dashboards com SLA em horário útil. Um cálculo independente confere cada item da gold.</p>
+</div><p class="stack"><b>Ferramentas</b><br>Python, PostgreSQL, Docker, dbt, JavaScript</p><p class="aviso">Escritório e dados fictícios. Sem vínculo com o Acessórias ou a Huggy.</p><a class="btn btn-ghost" href="/planejado-x-realizado/">Abrir o hub</a> <a class="btn btn-gh" href="https://github.com/DeiksonCamargo/planejado-x-realizado" target="_blank" rel="noopener">Ver repositório no GitHub <span class="arr">↗</span></a></div><div class="pipe rv" style="--d:.12s">
         <div class="pipe-title"><span>Arquitetura medalhão</span><code>dados sintéticos</code></div>
         <div class="layer">
           <svg class="moeda" viewBox="0 0 56 56" role="img" aria-label="Moeda de bronze"><defs><linearGradient id="g-bronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0b98a"/><stop offset=".5" stop-color="#b9743f"/><stop offset="1" stop-color="#6f3f1c"/></linearGradient></defs><circle cx="28" cy="28" r="27" fill="url(#g-bronze)"/><circle cx="28" cy="28" r="24.5" fill="none" stroke="#6f3f1c" stroke-width="3" stroke-dasharray="1.6 2.25"/><circle cx="28" cy="28" r="19" fill="url(#g-bronze)" stroke="#f0b98a" stroke-width="1.5"/><g fill="#1a140c" fill-opacity=".72"><circle cx="21" cy="21" r="3"/><rect x="31" y="19" width="6" height="6" transform="rotate(22 34 22)"/><circle cx="35" cy="34" r="2.4"/><rect x="19" y="31" width="5" height="5" transform="rotate(-18 21 33)"/><circle cx="28" cy="38" r="1.8"/></g></svg>

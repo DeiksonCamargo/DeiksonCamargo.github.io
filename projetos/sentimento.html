@@ -8,7 +8,7 @@
 <meta property="og:title" content="Alerta de sentimento no atendimento | Deikson Camargo">
 <meta property="og:description" content="Avisa quando um cliente chega ao limite, resume o caso e sugere o próximo passo com a fonte.">
 <link rel="icon" type="image/png" href="../img/icone.png">
-<link rel="stylesheet" href="../css/site.css?v=4">
+<link rel="stylesheet" href="../css/site.css?v=5">
 <script src="../js/tema.js"></script>
 </head>
 <body>
@@ -26,11 +26,11 @@
   </div>
 </nav>
 
-<main class="wrap pagina-wrap"><article class="pagina"><a class="voltar" href="../index.html#projetos">Voltar aos projetos</a><p class="cat">IA aplicada, RAG com avaliação</p><h1>Alerta de sentimento no atendimento</h1><div class="pagina-grid com-diagrama"><div><dl class="pmr">
-  <div><dt>Propósito</dt><dd>Mostrar o sentimento do atendimento enquanto ele acontece, para a equipe de CX se antecipar, diminuir o atrito e chegar a uma solução mais ágil.</dd></div>
-  <div><dt>O que fiz</dt><dd>A cada mensagem nova, um modelo pequeno (<b>Claude Haiku</b>) classifica o cliente em quatro níveis. No crítico, o sistema busca no guia da empresa, <b>resume o caso</b> e sugere o <b>próximo passo com a fonte</b>. Dados pessoais são mascarados antes de ir ao modelo.</dd></div>
-  <div><dt>Resultado</dt><dd><b>9 de 9</b> clientes críticos avisados em 70 conversas de teste. Uma lista de palavras avisou 2. O preço foi alertar a mais: <b>9 dos 17</b> clientes em alerta eram mesmo críticos.</dd></div>
-</dl><p class="stack"><b>Ferramentas</b> &nbsp;Python, Claude, SQLite, busca por palavra e por significado</p><a class="btn btn-gh" href="https://github.com/DeiksonCamargo/rag-sentimento-atendimento" target="_blank" rel="noopener">Ver repositório no GitHub <span class="arr">↗</span></a></div><div class="achados">
+<main class="wrap pagina-wrap"><article class="pagina"><a class="voltar" href="../index.html#projetos">Voltar aos projetos</a><p class="cat">IA aplicada, RAG com avaliação</p><h1>Alerta de sentimento no atendimento</h1><div class="pagina-grid com-diagrama"><div><div class="texto">
+  <p>Mostrar o sentimento do atendimento enquanto ele acontece, para a equipe de CX se antecipar, diminuir o atrito e chegar a uma solução mais ágil.</p>
+  <p>A cada mensagem nova, um modelo pequeno (<b>Claude Haiku</b>) classifica o cliente em quatro níveis. No crítico, o sistema busca no guia da empresa, <b>resume o caso</b> e sugere o <b>próximo passo com a fonte</b>. Dados pessoais são mascarados antes de ir ao modelo.</p>
+  <p><b>9 de 9</b> clientes críticos avisados em 70 conversas de teste. Uma lista de palavras avisou 2. O preço foi alertar a mais: <b>9 dos 17</b> clientes em alerta eram mesmo críticos.</p>
+</div><p class="stack"><b>Ferramentas</b><br>Python, Claude, SQLite, busca por palavra e por significado</p><a class="btn btn-gh" href="https://github.com/DeiksonCamargo/rag-sentimento-atendimento" target="_blank" rel="noopener">Ver repositório no GitHub <span class="arr">↗</span></a></div><div class="achados">
 <h2>O que a avaliação mostrou</h2>
 <ul>
 <li>Dos 8 clientes avisados a mais, 7 estavam incomodados. Preferi isso a deixar passar um crítico.</li>

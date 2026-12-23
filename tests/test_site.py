@@ -85,8 +85,8 @@ class Regras(unittest.TestCase):
             html = ler(RAIZ / "projetos" / f"{nome}.html")
             for url in esperados:
                 self.assertIn(f'href="{url}"', html)
-            for titulo in ("Propósito", "O que fiz", "Resultado"):
-                self.assertIn(f"<dt>{titulo}</dt>", html)
+            self.assertIn('<div class="texto">', html)
+            self.assertNotIn("<dt>", html)
             self.assertIn('href="../index.html#projetos"', html)
 
     def test_estilo_completo(self):

@@ -8,7 +8,7 @@
 <meta property="og:title" content="Classificação de avaliações: modelo clássico x LLM | Deikson Camargo">
 <meta property="og:description" content="Quantos exemplos etiquetados um modelo clássico precisa para alcançar um LLM que não viu nenhum?">
 <link rel="icon" type="image/png" href="../img/icone.png">
-<link rel="stylesheet" href="../css/site.css?v=4">
+<link rel="stylesheet" href="../css/site.css?v=5">
 <script src="../js/tema.js"></script>
 </head>
 <body>
@@ -26,11 +26,11 @@
   </div>
 </nav>
 
-<main class="wrap pagina-wrap"><article class="pagina"><a class="voltar" href="../index.html#projetos">Voltar aos projetos</a><p class="cat">Machine learning, avaliação de modelos</p><h1>Classificação de avaliações: modelo clássico x LLM</h1><div class="pagina-grid com-diagrama"><div><dl class="pmr">
-  <div><dt>Propósito</dt><dd>Saber quando vale pagar por um LLM em vez de treinar um modelo clássico para classificar avaliações de produtos em português.</dd></div>
-  <div><dt>O que fiz</dt><dd>Treinei o modelo clássico (TF-IDF com regressão logística) com <b>100 a 7.002 exemplos</b> etiquetados por pessoas e comparei com o <b>Claude Haiku</b>, que recebeu só a definição das quatro classes. Os dois nas mesmas 500 avaliações.</dd></div>
-  <div><dt>Resultado</dt><dd>Nem com todos os exemplos o clássico alcançou o LLM: <b>0,85 contra 0,92</b> de F1 macro, uma nota de 0 a 1 que pesa as classes por igual.</dd></div>
-</dl><p class="stack"><b>Ferramentas</b> &nbsp;Python, scikit-learn, Claude, JavaScript</p><a class="btn btn-gh" href="https://github.com/DeiksonCamargo/classificacao-avaliacoes-produtos" target="_blank" rel="noopener">Ver repositório no GitHub <span class="arr">↗</span></a> <a class="btn btn-ghost" href="/classificacao-avaliacoes-produtos/">Abrir o resultado</a></div><div class="achados">
+<main class="wrap pagina-wrap"><article class="pagina"><a class="voltar" href="../index.html#projetos">Voltar aos projetos</a><p class="cat">Machine learning, avaliação de modelos</p><h1>Classificação de avaliações: modelo clássico x LLM</h1><div class="pagina-grid com-diagrama"><div><div class="texto">
+  <p>Saber quando vale pagar por um LLM em vez de treinar um modelo clássico para classificar avaliações de produtos em português.</p>
+  <p>Treinei o modelo clássico (TF-IDF com regressão logística) com <b>100 a 7.002 exemplos</b> etiquetados por pessoas e comparei com o <b>Claude Haiku</b>, que recebeu só a definição das quatro classes. Os dois nas mesmas 500 avaliações.</p>
+  <p>Nem com todos os exemplos o clássico alcançou o LLM: <b>0,85 contra 0,92</b> de F1 macro, uma nota de 0 a 1 que pesa as classes por igual.</p>
+</div><p class="stack"><b>Ferramentas</b><br>Python, scikit-learn, Claude, JavaScript</p><a class="btn btn-gh" href="https://github.com/DeiksonCamargo/classificacao-avaliacoes-produtos" target="_blank" rel="noopener">Ver repositório no GitHub <span class="arr">↗</span></a> <a class="btn btn-ghost" href="/classificacao-avaliacoes-produtos/">Abrir o resultado</a></div><div class="achados">
 <h2>O que a comparação mostrou</h2>
 <ul>
 <li>A maior distância está nas avaliações que elogiam e reclamam ao mesmo tempo: 0,73 contra 0,92.</li>

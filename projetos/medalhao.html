@@ -8,7 +8,7 @@
 <meta property="og:title" content="Pipeline medalhão com dados do Banco Central | Deikson Camargo">
 <meta property="og:description" content="Quanto as previsões do mercado chegam perto do que acontece? Dados do Banco Central desde 2011, da API até a página.">
 <link rel="icon" type="image/png" href="../img/icone.png">
-<link rel="stylesheet" href="../css/site.css?v=4">
+<link rel="stylesheet" href="../css/site.css?v=5">
 <script src="../js/tema.js"></script>
 </head>
 <body>
@@ -26,20 +26,11 @@
   </div>
 </nav>
 
-<main class="wrap pagina-wrap"><article class="pagina"><a class="voltar" href="../index.html#projetos">Voltar aos projetos</a><p class="cat">Engenharia de dados</p><h1>Pipeline medalhão com dados do Banco Central</h1><div class="pagina-grid com-diagrama"><div><dl class="pmr">
-          <div>
-            <dt>Propósito</dt>
-            <dd>Mostrar engenharia de dados com fonte real, não dataset de curso: ingerir séries econômicas de uma API pública e deixá-las prontas para responder pergunta de negócio, com qualidade verificável em cada etapa.</dd>
-          </div>
-          <div>
-            <dt>O que fiz</dt>
-            <dd>Séries do Banco Central (<b>Selic, IPCA, câmbio, crédito e inadimplência</b>) e as previsões da <b>pesquisa Focus</b>, ingeridas via API para o PostgreSQL e modeladas com <b>dbt em arquitetura medalhão</b>: bronze com a resposta crua e auditável, silver limpa e tipada, gold com os indicadores do mês e a comparação entre previsão e resultado, com testes de qualidade.</dd>
-          </div>
-          <div>
-            <dt>Resultado</dt>
-            <dd><b>O Focus ganha do chute de que nada muda, mas não todo ano.</b> De 2012 a 2025, doze meses antes, errou o IPCA em 1,38 ponto em média, contra 2,10 do chute. Três meses antes, o erro caiu para 0,68. São 84 testes de dados.</dd>
-          </div>
-        </dl><p class="stack"><b>Ferramentas</b> &nbsp;Python, PostgreSQL, Docker, dbt, JavaScript, testes de qualidade</p><a class="btn btn-ghost" href="/pipeline-medalhao-dbt/">Ver a análise</a> <a class="btn btn-gh" href="https://github.com/DeiksonCamargo/pipeline-medalhao-dbt" target="_blank" rel="noopener">Ver repositório no GitHub <span class="arr">↗</span></a></div><div class="pipe rv" style="--d:.12s">
+<main class="wrap pagina-wrap"><article class="pagina"><a class="voltar" href="../index.html#projetos">Voltar aos projetos</a><p class="cat">Engenharia de dados</p><h1>Pipeline medalhão com dados do Banco Central</h1><div class="pagina-grid com-diagrama"><div><div class="texto">
+  <p>Mostrar engenharia de dados com fonte real, não dataset de curso: ingerir séries econômicas de uma API pública e deixá-las prontas para responder pergunta de negócio, com qualidade verificável em cada etapa.</p>
+  <p>Séries do Banco Central (<b>Selic, IPCA, câmbio, crédito e inadimplência</b>) e as previsões da <b>pesquisa Focus</b>, ingeridas via API para o PostgreSQL e modeladas com <b>dbt em arquitetura medalhão</b>: bronze com a resposta crua e auditável, silver limpa e tipada, gold com os indicadores do mês e a comparação entre previsão e resultado, com testes de qualidade.</p>
+  <p><b>O Focus ganha do chute de que nada muda, mas não todo ano.</b> De 2012 a 2025, doze meses antes, errou o IPCA em 1,38 ponto em média, contra 2,10 do chute. Três meses antes, o erro caiu para 0,68. São 84 testes de dados.</p>
+</div><p class="stack"><b>Ferramentas</b><br>Python, PostgreSQL, Docker, dbt, JavaScript, testes de qualidade</p><a class="btn btn-ghost" href="/pipeline-medalhao-dbt/">Ver a análise</a> <a class="btn btn-gh" href="https://github.com/DeiksonCamargo/pipeline-medalhao-dbt" target="_blank" rel="noopener">Ver repositório no GitHub <span class="arr">↗</span></a></div><div class="pipe rv" style="--d:.12s">
         <div class="pipe-title"><span>Arquitetura medalhão</span><code>api.bcb.gov.br</code></div>
         <div class="layer">
           <svg class="moeda" viewBox="0 0 56 56" role="img" aria-label="Moeda de bronze"><defs><linearGradient id="g-bronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0b98a"/><stop offset=".5" stop-color="#b9743f"/><stop offset="1" stop-color="#6f3f1c"/></linearGradient></defs><circle cx="28" cy="28" r="27" fill="url(#g-bronze)"/><circle cx="28" cy="28" r="24.5" fill="none" stroke="#6f3f1c" stroke-width="3" stroke-dasharray="1.6 2.25"/><circle cx="28" cy="28" r="19" fill="url(#g-bronze)" stroke="#f0b98a" stroke-width="1.5"/><g fill="#1a140c" fill-opacity=".72"><circle cx="21" cy="21" r="3"/><rect x="31" y="19" width="6" height="6" transform="rotate(22 34 22)"/><circle cx="35" cy="34" r="2.4"/><rect x="19" y="31" width="5" height="5" transform="rotate(-18 21 33)"/><circle cx="28" cy="38" r="1.8"/></g></svg>
