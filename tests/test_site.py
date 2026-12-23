@@ -27,6 +27,7 @@ class Regras(unittest.TestCase):
     def test_sem_contato_privado_nem_rastreio(self):
         for p in PAGINAS:
             html = ler(p)
+            html = re.sub(r'href="mailto:[^"]+"', "", html)  # o link de contato foi pedido
             self.assertNotRegex(html, r"[\w.]+@[\w-]+\.\w+|\(\d{2}\)\s?9?\d{4}-?\d{4}")
             self.assertNotRegex(html, r"googletagmanager|google-analytics|<form")
 
@@ -37,7 +38,7 @@ class Regras(unittest.TestCase):
     def test_links_internos_resolvem(self):
         for p in PAGINAS:
             # caminho que começa com / é outro repositório, publicado no mesmo domínio
-            for alvo in re.findall(r'(?:href|src)="(?!https?:|data:|#|/)([^"#]+)', ler(p)):
+            for alvo in re.findall(r'(?:href|src)="(?!https?:|data:|mailto:|#|/)([^"#]+)', ler(p)):
                 self.assertTrue((p.parent / alvo).resolve().exists(), f"{p.name}: {alvo}")
 
     def test_inicio(self):
