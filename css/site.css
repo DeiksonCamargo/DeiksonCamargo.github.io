@@ -297,3 +297,9 @@ html[data-tema=papel] .dark,html[data-tema=grafite] .dark{background:radial-grad
 .stacks .usos a{display:inline-flex;align-items:center;min-height:32px;color:var(--ink);text-underline-offset:3px}
 .js .stacks .row-body>div{visibility:hidden;transition:visibility .6s}
 .js .stacks .row.open .row-body>div{visibility:visible}
+.desenho{margin:3rem 0 0}
+.desenho-rolo{overflow-x:auto;border-radius:18px;background:#f8f8f4}
+.desenho img{display:block;width:100%;height:auto}
+.desenho figcaption{margin-top:.9rem;font-size:.9rem;color:#b9bcc4}
+.desenho figcaption a{color:#8aa8ff}
+@media(max-width:820px){.desenho img{width:940px;max-width:none}}

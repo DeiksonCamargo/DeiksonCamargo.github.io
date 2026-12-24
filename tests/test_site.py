@@ -164,6 +164,19 @@ class Regras(unittest.TestCase):
         self.assertIn("/paineis/curry/index.html", ler(RAIZ / "404.html"))
         self.assertNotIn("streamlit.app", ler(RAIZ / "projetos" / "curry-company.html"))
 
+    def test_desenho_do_pipeline(self):
+        html = ler(RAIZ / "projetos" / "medalhao.html")
+        tag = re.search(r'<img src="\.\./img/desenho-pipeline\.webp"[^>]*>', html)
+        self.assertIsNotNone(tag)
+        for atributo in ('width="2560"', 'height="1412"', 'loading="lazy"'):
+            self.assertIn(atributo, tag[0])
+        self.assertGreater(len(re.search(r'alt="([^"]*)"', tag[0])[1]), 80)
+        self.assertIn('href="../img/desenho-pipeline.webp"', html)
+        dados = (RAIZ / "img" / "desenho-pipeline.webp").read_bytes()
+        self.assertEqual((dados[:4], dados[8:12]), (b"RIFF", b"WEBP"))
+        self.assertLess(len(dados), 250_000)
+        self.assertRegex(ler(RAIZ / "css" / "site.css"), r"\.desenho-rolo\{overflow-x:auto")
+
 
 if __name__ == "__main__":
     unittest.main()
