@@ -75,9 +75,9 @@ class Regras(unittest.TestCase):
 
     def test_projetos(self):
         links = {
-            "medalhao": ["https://github.com/DeiksonCamargo/pipeline-medalhao-dbt", "/pipeline-medalhao-dbt/"],
-            "planejado-x-realizado": ["https://github.com/DeiksonCamargo/planejado-x-realizado",
-                                      "/planejado-x-realizado/"],
+            "medalhao": ["https://github.com/DeiksonCamargo/pipeline-banco-central", "/pipeline-banco-central/"],
+            "planejado-x-realizado": ["https://github.com/DeiksonCamargo/hub-gestao",
+                                      "/hub-gestao/"],
             "sentimento": ["https://github.com/DeiksonCamargo/rag-sentimento-atendimento"],
             "classificacao": ["https://github.com/DeiksonCamargo/classificacao-avaliacoes-produtos",
                               "/classificacao-avaliacoes-produtos/"],
