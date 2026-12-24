@@ -62,7 +62,7 @@ class Regras(unittest.TestCase):
         colunas = re.findall(r'<div class="coluna">.*?</ol>', html, flags=re.S)
         self.assertEqual(len(colunas), 2)
         for coluna, total, primeiros in zip(colunas, (6, 8), (
-                ["Analista Business OPS", "Analista comercial e de dados"],
+                ["Analista Business", "Analista comercial e de dados"],
                 ["MBA em Data Science, IA e Analytics", "Formação Engenheiro de IA"])):
             itens = re.findall(r'<li( class="extra")?>.*?<h4>(.*?)</h4>', coluna, flags=re.S)
             self.assertEqual(len(itens), total)
