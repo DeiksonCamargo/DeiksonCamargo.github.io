@@ -171,6 +171,9 @@ class Regras(unittest.TestCase):
         self.assertNotIn("Taleb", html)
         self.assertEqual(html.count("Deikson Camargo, Analista Business. Dados + IA"), 2)
 
+    def test_curry_sem_aviso_de_demora(self):
+        self.assertNotIn("um minuto", ler(RAIZ / "projetos" / "curry-company.html"))
+
     def test_desenho_em_cada_projeto(self):
         desenhos = {
             "medalhao": "pipeline",
