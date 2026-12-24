@@ -5,7 +5,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 PAGINAS = [RAIZ / "index.html", *(RAIZ / "projetos" / f"{n}.html"
-           for n in ("medalhao", "planejado-x-realizado", "sentimento", "curry-company", "midia-paga"))]
+           for n in ("medalhao", "planejado-x-realizado", "sentimento", "midia-paga"))]
 
 
 def ler(caminho):
@@ -54,8 +54,7 @@ class Regras(unittest.TestCase):
                           "projetos/planejado-x-realizado.html",
                           "projetos/sentimento.html",
                           "projetos/midia-paga.html",
-                          "projetos/classificacao.html",
-                          "projetos/curry-company.html"])
+                          "projetos/classificacao.html"])
 
     def test_trajetoria(self):
         html = ler(RAIZ / "index.html")
@@ -81,8 +80,6 @@ class Regras(unittest.TestCase):
             "sentimento": ["https://github.com/DeiksonCamargo/rag-sentimento-atendimento"],
             "classificacao": ["https://github.com/DeiksonCamargo/classificacao-avaliacoes-produtos",
                               "/classificacao-avaliacoes-produtos/"],
-            "curry-company": ["https://github.com/DeiksonCamargo/curry_company",
-                              "../paineis/curry/index.html"],
             "midia-paga": ["https://lookerstudio.google.com/s/lJK9ZKPk3Sw"],
         }
         for nome, esperados in links.items():
@@ -101,8 +98,7 @@ class Regras(unittest.TestCase):
         self.assertRegex(css, r"\.row-body>div\{overflow:hidden")
 
     def test_avisa_dados_de_curso(self):
-        for nome in ("curry-company", "midia-paga"):
-            self.assertIn("dados de curso", ler(RAIZ / "projetos" / f"{nome}.html"), nome)
+        self.assertIn("dados de curso", ler(RAIZ / "projetos" / "midia-paga.html"))
 
     def test_avisa_dados_ficticios(self):
         self.assertIn("dados fictícios", ler(RAIZ / "projetos" / "planejado-x-realizado.html"))
@@ -154,15 +150,11 @@ class Regras(unittest.TestCase):
             prefixo = "" if pagina.name == "index.html" else "../"
             self.assertIn(f'<link rel="icon" type="image/png" href="{prefixo}img/icone.png">', html, pagina.name)
 
-    def test_painel_curry(self):
-        painel = RAIZ / "paineis" / "curry"
-        html = ler(painel / "index.html")
-        dados = json.loads(ler(painel / "dados.json"))
-        self.assertEqual({len(c) for c in dados["linhas"].values()}, {41419})
-        self.assertNotIn("stlite", html)
-        self.assertIn('href="../../img/icone.png"', html)
-        self.assertIn("/paineis/curry/index.html", ler(RAIZ / "404.html"))
-        self.assertNotIn("streamlit.app", ler(RAIZ / "projetos" / "curry-company.html"))
+    def test_curry_fora_do_portfolio(self):
+        for caminho in ("projetos/curry-company.html", "paineis/curry", "img/desenho-curry-company.webp"):
+            self.assertFalse((RAIZ / caminho).exists(), caminho)
+        for p in [*PAGINAS, RAIZ / "404.html", RAIZ / "README.md", *(RAIZ / "projetos").glob("*.html")]:
+            self.assertNotRegex(ler(p), "(?i)curry", p.name)
 
     def test_apresentacao(self):
         html = ler(RAIZ / "index.html")
@@ -171,16 +163,12 @@ class Regras(unittest.TestCase):
         self.assertNotIn("Taleb", html)
         self.assertEqual(html.count("Deikson Camargo, Analista Business. Dados + IA"), 2)
 
-    def test_curry_sem_aviso_de_demora(self):
-        self.assertNotIn("um minuto", ler(RAIZ / "projetos" / "curry-company.html"))
-
     def test_desenho_em_cada_projeto(self):
         desenhos = {
             "medalhao": "pipeline",
             "planejado-x-realizado": "hub-de-gestao",
             "sentimento": "sentimento",
             "classificacao": "classificacao",
-            "curry-company": "curry-company",
             "midia-paga": "midia-paga",
         }
         for pagina, nome in desenhos.items():
