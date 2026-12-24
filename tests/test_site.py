@@ -164,6 +164,13 @@ class Regras(unittest.TestCase):
         self.assertIn("/paineis/curry/index.html", ler(RAIZ / "404.html"))
         self.assertNotIn("streamlit.app", ler(RAIZ / "projetos" / "curry-company.html"))
 
+    def test_apresentacao(self):
+        html = ler(RAIZ / "index.html")
+        self.assertIn(">Analista Business. <span>Dados + IA:", html)
+        self.assertIn("com relatórios e painéis para acompanhar o resultado.</p>", html)
+        self.assertNotIn("Taleb", html)
+        self.assertEqual(html.count("Deikson Camargo, Analista Business. Dados + IA"), 2)
+
     def test_desenho_em_cada_projeto(self):
         desenhos = {
             "medalhao": "pipeline",
