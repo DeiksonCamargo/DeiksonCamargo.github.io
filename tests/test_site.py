@@ -176,14 +176,15 @@ class Regras(unittest.TestCase):
         for pagina, nome in desenhos.items():
             with self.subTest(pagina=pagina):
                 html = ler(RAIZ / "projetos" / f"{pagina}.html")
-                tag = re.search(rf'<img src="\.\./img/desenho-{nome}\.webp"[^>]*>', html)
+                tag = re.search(rf'<img src="\.\./img/desenho-{nome}\.webp\?v=2"[^>]*>', html)
                 self.assertIsNotNone(tag)
-                for atributo in ('width="2560"', 'height="1412"', 'loading="lazy"'):
+                for atributo in ('width="2560"', 'height="1235"', 'loading="lazy"'):
                     self.assertIn(atributo, tag[0])
                 self.assertGreater(len(re.search(r'alt="([^"]*)"', tag[0])[1]), 80)
-                self.assertIn(f'href="../img/desenho-{nome}.webp"', html)
+                self.assertIn(f'href="../img/desenho-{nome}.webp?v=2"', html)
                 dados = (RAIZ / "img" / f"desenho-{nome}.webp").read_bytes()
                 self.assertEqual((dados[:4], dados[8:12]), (b"RIFF", b"WEBP"))
+                self.assertEqual([int.from_bytes(dados[i:i + 2], "little") for i in (26, 28)], [2560, 1235])
                 self.assertLess(len(dados), 250_000)
         self.assertRegex(ler(RAIZ / "css" / "site.css"), r"\.desenho-rolo\{overflow-x:auto")
 
