@@ -164,17 +164,27 @@ class Regras(unittest.TestCase):
         self.assertIn("/paineis/curry/index.html", ler(RAIZ / "404.html"))
         self.assertNotIn("streamlit.app", ler(RAIZ / "projetos" / "curry-company.html"))
 
-    def test_desenho_do_pipeline(self):
-        html = ler(RAIZ / "projetos" / "medalhao.html")
-        tag = re.search(r'<img src="\.\./img/desenho-pipeline\.webp"[^>]*>', html)
-        self.assertIsNotNone(tag)
-        for atributo in ('width="2560"', 'height="1412"', 'loading="lazy"'):
-            self.assertIn(atributo, tag[0])
-        self.assertGreater(len(re.search(r'alt="([^"]*)"', tag[0])[1]), 80)
-        self.assertIn('href="../img/desenho-pipeline.webp"', html)
-        dados = (RAIZ / "img" / "desenho-pipeline.webp").read_bytes()
-        self.assertEqual((dados[:4], dados[8:12]), (b"RIFF", b"WEBP"))
-        self.assertLess(len(dados), 250_000)
+    def test_desenho_em_cada_projeto(self):
+        desenhos = {
+            "medalhao": "pipeline",
+            "planejado-x-realizado": "hub-de-gestao",
+            "sentimento": "sentimento",
+            "classificacao": "classificacao",
+            "curry-company": "curry-company",
+            "midia-paga": "midia-paga",
+        }
+        for pagina, nome in desenhos.items():
+            with self.subTest(pagina=pagina):
+                html = ler(RAIZ / "projetos" / f"{pagina}.html")
+                tag = re.search(rf'<img src="\.\./img/desenho-{nome}\.webp"[^>]*>', html)
+                self.assertIsNotNone(tag)
+                for atributo in ('width="2560"', 'height="1412"', 'loading="lazy"'):
+                    self.assertIn(atributo, tag[0])
+                self.assertGreater(len(re.search(r'alt="([^"]*)"', tag[0])[1]), 80)
+                self.assertIn(f'href="../img/desenho-{nome}.webp"', html)
+                dados = (RAIZ / "img" / f"desenho-{nome}.webp").read_bytes()
+                self.assertEqual((dados[:4], dados[8:12]), (b"RIFF", b"WEBP"))
+                self.assertLess(len(dados), 250_000)
         self.assertRegex(ler(RAIZ / "css" / "site.css"), r"\.desenho-rolo\{overflow-x:auto")
 
 
