@@ -284,19 +284,17 @@ html[data-tema=papel] .dark,html[data-tema=grafite] .dark{background:radial-grad
 .texto b{color:var(--dark-ink);font-weight:600}
 .pagina .stack{margin:2rem 0 1.8rem;line-height:1.9}
 .pagina-grid:not(.com-diagrama) > .achados{margin-top:2.8rem}
-/* Stacks: o mesmo quadro que abre, em tamanho menor */
-.rows.stacks{margin:2.6rem 0 3rem}
-.stacks .row-btn{grid-template-columns:1fr 36px;padding:1.05rem .6rem}
-.stacks .row h2{font-size:1.2rem;letter-spacing:-.015em;font-weight:600;transition:transform .5s var(--ease)}
-.stacks .row:hover h2{transform:translateX(6px)}
-.stacks .row .plus{width:34px;height:34px}
-.stacks .row-body p{padding:0 .6rem;font-size:.95rem}
-.stacks .row-body ul{list-style:none;display:flex;flex-wrap:wrap;gap:.45rem;padding:.8rem .6rem}
-.stacks .row-body li{border:1px solid var(--line);border-radius:6px;padding:.25rem .75rem;font-size:.9rem}
-.stacks .row-body p.usos{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.2rem;padding-bottom:1.2rem}
+/* Stacks: quatro cards, sempre abertos */
+.stacks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:2.6rem 0 3rem}
+.stacks section{display:flex;flex-direction:column;align-items:flex-start;padding:1.4rem 1.5rem;border:1px solid var(--line);border-radius:12px;background:var(--glass)}
+.stacks svg{width:24px;height:24px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.stacks h2{font-size:1.15rem;letter-spacing:-.01em;margin:.7rem 0 .8rem}
+.stacks ul{list-style:none;display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.1rem}
+.stacks li{border:1px solid var(--line);border-radius:6px;padding:.2rem .7rem;font-size:.9rem}
+.stacks .usos{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.1rem;margin-top:auto;font-size:.9rem}
+.stacks .usos b{font-weight:600;color:var(--muted)}
 .stacks .usos a{display:inline-flex;align-items:center;min-height:32px;color:var(--ink);text-underline-offset:3px}
-.js .stacks .row-body>div{visibility:hidden;transition:visibility .6s}
-.js .stacks .row.open .row-body>div{visibility:visible}
+@media(max-width:700px){.stacks{grid-template-columns:1fr}.stacks section{align-items:center;text-align:center}.stacks ul,.stacks .usos{justify-content:center}}
 .desenho{margin:3rem 0 0}
 .desenho-rolo{overflow-x:auto;border-radius:18px;background:#f8f8f4}
 .desenho img{display:block;width:100%;height:auto}
