@@ -63,7 +63,7 @@ class Regras(unittest.TestCase):
 
     def test_miniatura_em_cada_projeto(self):
         html = ler(RAIZ / "index.html")
-        minis = re.findall(r'<img class="mini" src="(img/mini-[\w-]+\.webp)"', html)
+        minis = re.findall(r'<img class="mini" src="(img/mini-[\w-]+\.webp)\?v=2"', html)
         self.assertEqual(len(minis), 5)
         for caminho in minis:
             self.assertLess((RAIZ / caminho).stat().st_size, 60_000, caminho)
