@@ -56,6 +56,18 @@ class Regras(unittest.TestCase):
                           "projetos/midia-paga.html",
                           "projetos/classificacao.html"])
 
+    def test_ordem_das_secoes(self):
+        html = ler(RAIZ / "index.html")
+        ids = re.findall(r'<(?:header|section)[^>]*\bid="([\w-]+)"', html)
+        self.assertEqual(ids, ["topo", "sobre", "projetos", "habilidades", "trajetoria", "contato"])
+
+    def test_miniatura_em_cada_projeto(self):
+        html = ler(RAIZ / "index.html")
+        minis = re.findall(r'<img class="mini" src="(img/mini-[\w-]+\.webp)"', html)
+        self.assertEqual(len(minis), 5)
+        for caminho in minis:
+            self.assertLess((RAIZ / caminho).stat().st_size, 60_000, caminho)
+
     def test_trajetoria(self):
         html = ler(RAIZ / "index.html")
         colunas = re.findall(r'<div class="coluna">.*?</ol>', html, flags=re.S)
@@ -158,8 +170,8 @@ class Regras(unittest.TestCase):
 
     def test_apresentacao(self):
         html = ler(RAIZ / "index.html")
-        self.assertIn(">Analista Business. <span>Dados + IA:", html)
-        self.assertIn("com relatórios e painéis para acompanhar o resultado.</p>", html)
+        self.assertIn(">Analista Business. <span>Dados, automação e IA para tirar", html)
+        self.assertNotIn('class="lead', html)
         self.assertNotIn("Taleb", html)
         self.assertEqual(html.count("Deikson Camargo, Analista Business. Dados + IA"), 2)
 

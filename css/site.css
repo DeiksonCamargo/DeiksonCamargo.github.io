@@ -285,16 +285,29 @@ html[data-tema=papel] .dark,html[data-tema=grafite] .dark{background:radial-grad
 .pagina .stack{margin:2rem 0 1.8rem;line-height:1.9}
 .pagina-grid:not(.com-diagrama) > .achados{margin-top:2.8rem}
 /* Stacks: quatro cards, sempre abertos */
-.stacks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:2.6rem 0 3rem}
+.stacks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:0}
 .stacks section{display:flex;flex-direction:column;align-items:flex-start;padding:1.4rem 1.5rem;border:1px solid var(--line);border-radius:12px;background:var(--glass)}
 .stacks svg{width:24px;height:24px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.stacks h2{font-size:1.15rem;letter-spacing:-.01em;margin:.7rem 0 .8rem}
+.stacks h3{font-size:1.15rem;letter-spacing:-.01em;margin:.7rem 0 .8rem}
 .stacks ul{list-style:none;display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.1rem}
 .stacks li{border:1px solid var(--line);border-radius:6px;padding:.2rem .7rem;font-size:.9rem}
 .stacks .usos{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.1rem;margin-top:auto;font-size:.9rem}
 .stacks .usos b{font-weight:600;color:var(--muted)}
 .stacks .usos a{display:inline-flex;align-items:center;min-height:32px;color:var(--ink);text-underline-offset:3px}
 @media(max-width:700px){.stacks{grid-template-columns:1fr}.stacks section{align-items:center;text-align:center}.stacks ul,.stacks .usos{justify-content:center}}
+.stacks .frase{color:var(--muted);line-height:1.6;margin:-.3rem 0 .9rem}
+/* Topo enxuto, Sobre mim e miniaturas dos projetos */
+.hero-sub{grid-template-columns:1fr;padding:2rem 0 4rem}
+.sobre{padding-top:3rem}
+.sobre .sec-head{margin-bottom:2rem}
+.sobre-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4rem;align-items:center}
+.anos strong{display:block;font-size:clamp(4rem,11vw,8rem);line-height:.95;letter-spacing:-.04em;color:var(--accent);white-space:nowrap}
+.anos span{display:block;margin-top:.5rem;color:var(--muted);font-weight:600}
+.sobre-texto{font-size:clamp(1.1rem,1.8vw,1.3rem);line-height:1.65;color:var(--muted);max-width:52ch}
+.linha{justify-content:flex-start}
+.linha .mini{flex:none;width:240px;height:auto;border-radius:10px}
+.linha>div{flex:1;min-width:0}
+@media(max-width:820px){.sobre-grid{grid-template-columns:1fr;gap:1.6rem;text-align:center}.sobre-texto{margin-inline:auto}.linha .mini{width:100%;max-width:420px}}
 .desenho{margin:3rem 0 0}
 .desenho-rolo{overflow-x:auto;border-radius:18px;background:#f8f8f4}
 .desenho img{display:block;width:100%;height:auto}
