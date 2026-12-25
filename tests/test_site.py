@@ -170,7 +170,7 @@ class Regras(unittest.TestCase):
 
     def test_apresentacao(self):
         html = ler(RAIZ / "index.html")
-        self.assertIn(">Analista Business. <span>Dados, automação e IA para tirar", html)
+        self.assertIn(">Analista Business. <span>Uso dados, dataviz, automação e IA para apoiar", html)
         self.assertNotIn('class="lead', html)
         self.assertNotIn("Taleb", html)
         self.assertEqual(html.count("Deikson Camargo, Analista Business. Dados + IA"), 2)
