@@ -114,7 +114,8 @@ class Regras(unittest.TestCase):
 
     def test_avisa_dados_ficticios(self):
         self.assertIn("dados fictícios", ler(RAIZ / "projetos" / "planejado-x-realizado.html"))
-        self.assertIn("escritório contábil fictício", ler(RAIZ / "index.html"))
+        self.assertIn("Hub de Gestão de Tarefas", ler(RAIZ / "index.html"))
+        self.assertNotIn("contábil", ler(RAIZ / "index.html"))
 
     def test_fontes_locais(self):
         css = ler(RAIZ / "css" / "site.css")
@@ -186,12 +187,12 @@ class Regras(unittest.TestCase):
         for pagina, nome in desenhos.items():
             with self.subTest(pagina=pagina):
                 html = ler(RAIZ / "projetos" / f"{pagina}.html")
-                tag = re.search(rf'<img src="\.\./img/desenho-{nome}\.webp\?v=3"[^>]*>', html)
+                tag = re.search(rf'<img src="\.\./img/desenho-{nome}\.webp\?v=\d+"[^>]*>', html)
                 self.assertIsNotNone(tag)
                 for atributo in ('width="2560"', 'height="1235"', 'loading="lazy"'):
                     self.assertIn(atributo, tag[0])
                 self.assertGreater(len(re.search(r'alt="([^"]*)"', tag[0])[1]), 80)
-                self.assertIn(f'href="../img/desenho-{nome}.webp?v=3"', html)
+                self.assertRegex(html, rf'href="\.\./img/desenho-{nome}\.webp\?v=\d+"')
                 dados = (RAIZ / "img" / f"desenho-{nome}.webp").read_bytes()
                 self.assertEqual((dados[:4], dados[8:12]), (b"RIFF", b"WEBP"))
                 self.assertEqual([int.from_bytes(dados[i:i + 2], "little") for i in (26, 28)], [2560, 1235])
