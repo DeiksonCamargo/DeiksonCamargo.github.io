@@ -5,7 +5,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 PAGINAS = [RAIZ / "index.html", *(RAIZ / "projetos" / f"{n}.html"
-           for n in ("medalhao", "planejado-x-realizado", "sentimento", "midia-paga"))]
+           for n in ("medalhao", "hub-gestao", "sentimento", "midia-paga"))]
 
 
 def ler(caminho):
@@ -51,7 +51,7 @@ class Regras(unittest.TestCase):
         self.assertNotIn('class="stats"', html)
         self.assertEqual(re.findall(r'class="linha[^"]*" href="([^"]+)"', html),
                          ["projetos/medalhao.html",
-                          "projetos/planejado-x-realizado.html",
+                          "projetos/hub-gestao.html",
                           "projetos/sentimento.html",
                           "projetos/midia-paga.html",
                           "projetos/classificacao.html"])
@@ -87,7 +87,7 @@ class Regras(unittest.TestCase):
     def test_projetos(self):
         links = {
             "medalhao": ["https://github.com/DeiksonCamargo/pipeline-banco-central", "/pipeline-banco-central/"],
-            "planejado-x-realizado": ["https://github.com/DeiksonCamargo/hub-gestao",
+            "hub-gestao": ["https://github.com/DeiksonCamargo/hub-gestao",
                                       "/hub-gestao/"],
             "sentimento": ["https://github.com/DeiksonCamargo/rag-sentimento-atendimento"],
             "classificacao": ["https://github.com/DeiksonCamargo/classificacao-avaliacoes-produtos",
@@ -113,7 +113,7 @@ class Regras(unittest.TestCase):
         self.assertIn("dados de curso", ler(RAIZ / "projetos" / "midia-paga.html"))
 
     def test_avisa_dados_ficticios(self):
-        self.assertIn("dados fictícios", ler(RAIZ / "projetos" / "planejado-x-realizado.html"))
+        self.assertIn("dados fictícios", ler(RAIZ / "projetos" / "hub-gestao.html"))
         self.assertIn("Hub de Gestão de Tarefas", ler(RAIZ / "index.html"))
         self.assertNotIn("contábil", ler(RAIZ / "index.html"))
 
@@ -179,7 +179,7 @@ class Regras(unittest.TestCase):
     def test_desenho_em_cada_projeto(self):
         desenhos = {
             "medalhao": "pipeline",
-            "planejado-x-realizado": "hub-de-gestao",
+            "hub-gestao": "hub-de-gestao",
             "sentimento": "sentimento",
             "classificacao": "classificacao",
             "midia-paga": "midia-paga",
