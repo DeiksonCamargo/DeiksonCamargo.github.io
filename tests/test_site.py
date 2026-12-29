@@ -86,9 +86,9 @@ class Regras(unittest.TestCase):
 
     def test_projetos(self):
         links = {
-            "pipeline-banco-central": ["https://github.com/DeiksonCamargo/pipeline-banco-central", "/pipeline-banco-central/"],
+            "pipeline-banco-central": ["https://github.com/DeiksonCamargo/pipeline-banco-central", "/pipeline-banco-central/", "/pipeline-banco-central/docs/"],
             "hub-gestao": ["https://github.com/DeiksonCamargo/hub-gestao",
-                                      "/hub-gestao/"],
+                                      "/hub-gestao/", "/hub-gestao/dbt/"],
             "sentimento": ["https://github.com/DeiksonCamargo/rag-sentimento-atendimento"],
             "classificacao": ["https://github.com/DeiksonCamargo/classificacao-avaliacoes-produtos",
                               "/classificacao-avaliacoes-produtos/"],
