@@ -5,7 +5,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 PAGINAS = [RAIZ / "index.html", *(RAIZ / "projetos" / f"{n}.html"
-           for n in ("medalhao", "hub-gestao", "sentimento", "midia-paga"))]
+           for n in ("pipeline-banco-central", "hub-gestao", "sentimento", "midia-paga"))]
 
 
 def ler(caminho):
@@ -50,7 +50,7 @@ class Regras(unittest.TestCase):
         self.assertIn('class="btn btn-li" href="https://www.linkedin.com/in/deikson-camargo/"', html)
         self.assertNotIn('class="stats"', html)
         self.assertEqual(re.findall(r'class="linha[^"]*" href="([^"]+)"', html),
-                         ["projetos/medalhao.html",
+                         ["projetos/pipeline-banco-central.html",
                           "projetos/hub-gestao.html",
                           "projetos/sentimento.html",
                           "projetos/midia-paga.html",
@@ -86,7 +86,7 @@ class Regras(unittest.TestCase):
 
     def test_projetos(self):
         links = {
-            "medalhao": ["https://github.com/DeiksonCamargo/pipeline-banco-central", "/pipeline-banco-central/"],
+            "pipeline-banco-central": ["https://github.com/DeiksonCamargo/pipeline-banco-central", "/pipeline-banco-central/"],
             "hub-gestao": ["https://github.com/DeiksonCamargo/hub-gestao",
                                       "/hub-gestao/"],
             "sentimento": ["https://github.com/DeiksonCamargo/rag-sentimento-atendimento"],
@@ -178,7 +178,7 @@ class Regras(unittest.TestCase):
 
     def test_desenho_em_cada_projeto(self):
         desenhos = {
-            "medalhao": "pipeline",
+            "pipeline-banco-central": "pipeline",
             "hub-gestao": "hub-de-gestao",
             "sentimento": "sentimento",
             "classificacao": "classificacao",
